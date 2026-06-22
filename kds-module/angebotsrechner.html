@@ -1,0 +1,1482 @@
+<div class="kds-rechner">
+<style>
+/* ============================================================
+   assisto Angebotsrechner – vollständig eigenständiges Snippet
+   Scoped unter .kds-rechner – kein externes CSS, kein ext. JS
+   ============================================================ */
+
+.kds-rechner *,
+.kds-rechner *::before,
+.kds-rechner *::after {
+  box-sizing: border-box;
+  font-synthesis: none;
+}
+
+.kds-rechner {
+  /* Design Tokens – lokal deklariert, kein Import aus kds-module.css */
+  --kds-rechner-teal:           #0d9488;
+  --kds-rechner-teal-light:     #f0fdf9;
+  --kds-rechner-teal-border:    rgba(13,148,136,0.18);
+  --kds-rechner-indigo:         #4f46e5;
+  --kds-rechner-indigo-light:   #eef2ff;
+  --kds-rechner-indigo-border:  rgba(79,70,229,0.18);
+  --kds-rechner-violet:         #7c3aed;
+  --kds-rechner-violet-light:   #f5f3ff;
+  --kds-rechner-violet-border:  rgba(124,58,237,0.18);
+  --kds-rechner-emerald:        #059669;
+  --kds-rechner-emerald-light:  #ecfdf5;
+  --kds-rechner-emerald-border: rgba(5,150,105,0.18);
+  --kds-rechner-sky:            #0284c7;
+  --kds-rechner-sky-light:      #f0f9ff;
+  --kds-rechner-sky-muted:      rgba(2,132,199,0.5);
+  --kds-rechner-amber:          #d97706;
+  --kds-rechner-amber-light:    #fffbeb;
+  --kds-rechner-amber-border:   rgba(217,119,6,0.22);
+  --kds-rechner-amber-text:     #92400e;
+  --kds-rechner-text-dark:      #0f172a;
+  --kds-rechner-text-muted:     #475569;
+  --kds-rechner-text-subtle:    #94a3b8;
+  --kds-rechner-border:         #e2e8f0;
+  --kds-rechner-bg:             #f8fafc;
+  --kds-rechner-bg-outer:       #eef2f7;
+  --kds-rechner-gradient-bar:   linear-gradient(90deg, #0d9488 0%, #4f46e5 100%);
+  --kds-rechner-gradient-hero:  linear-gradient(145deg, #0f4c75 0%, #0d3b5e 50%, #0d9488 100%);
+  --kds-rechner-font-head:      "Plus Jakarta Sans", sans-serif;
+  --kds-rechner-font-body:      "Inter", sans-serif;
+  --kds-rechner-radius-sm:      0.5rem;
+  --kds-rechner-radius-md:      0.75rem;
+  --kds-rechner-radius-lg:      1rem;
+  --kds-rechner-radius-xl:      1.25rem;
+  --kds-rechner-radius-2xl:     1.5rem;
+  --kds-rechner-shadow-card:    0 20px 60px rgba(0,0,0,0.10), 0 4px 16px rgba(0,0,0,0.07);
+  --kds-rechner-shadow-highlight: rgba(79,70,229,0.12) 0px 4px 20px;
+
+  font-family: var(--kds-rechner-font-body);
+  color: var(--kds-rechner-text-dark);
+  background: var(--kds-rechner-bg-outer);
+  padding: 2rem 1.5rem;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---- Inner wrapper ---- */
+.kds-rechner-inner {
+  max-width: 56rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---- White card base ---- */
+.kds-rechner-card {
+  background: #ffffff;
+  border-radius: var(--kds-rechner-radius-2xl);
+  box-shadow: var(--kds-rechner-shadow-card);
+  overflow: hidden;
+}
+
+/* ---- Gradient top bar (Figma: kds-top-bar) ---- */
+.kds-rechner-top-bar {
+  height: 3px;
+  background: var(--kds-rechner-gradient-bar);
+  flex-shrink: 0;
+}
+
+/* ---- Section header ---- */
+.kds-rechner-head {
+  padding: 1.75rem 2rem 1.25rem;
+  border-bottom: 1px solid var(--kds-rechner-border);
+}
+
+.kds-rechner-head h2 {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--kds-rechner-text-dark);
+  margin: 0 0 0.375rem;
+}
+
+.kds-rechner-head p {
+  font-size: 0.9rem;
+  color: var(--kds-rechner-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---- Group label (uppercase, like kds-card-label) ---- */
+.kds-rechner-group-label {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kds-rechner-text-subtle);
+  padding: 1.25rem 2rem 0.625rem;
+}
+
+/* ---- Package grid ---- */
+.kds-rechner-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.875rem;
+  padding: 0 1.5rem 1.5rem;
+}
+
+/* ---- Package tile (selectable card) ---- */
+.kds-rechner-pkg-tile {
+  position: relative;
+  border-radius: var(--kds-rechner-radius-xl);
+  border: 2px solid var(--kds-rechner-border);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  overflow: hidden;
+  display: block;
+}
+
+.kds-rechner-pkg-tile:focus-within {
+  outline: 2px solid var(--kds-rechner-teal);
+  outline-offset: 2px;
+}
+
+/* Hidden real checkbox */
+.kds-rechner-pkg-tile input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.kds-rechner-pkg-tile-inner {
+  padding: 1rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.kds-rechner-pkg-tile-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Icon badge (like kds-icon-badge) */
+.kds-rechner-pkg-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--kds-rechner-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.kds-rechner-pkg-icon--teal    { background: var(--kds-rechner-teal); }
+.kds-rechner-pkg-icon--indigo  { background: var(--kds-rechner-indigo); }
+.kds-rechner-pkg-icon--violet  { background: var(--kds-rechner-violet); }
+.kds-rechner-pkg-icon--emerald { background: var(--kds-rechner-emerald); }
+.kds-rechner-pkg-icon--sky     { background: var(--kds-rechner-sky-muted); }
+
+/* Custom checkbox visual */
+.kds-rechner-check-visual {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.375rem;
+  border: 2px solid var(--kds-rechner-border);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.16s, background 0.16s;
+  margin-top: 0.125rem;
+}
+
+.kds-rechner-check-visual svg {
+  display: none;
+}
+
+/* Tile title (kds-module-card-title style) */
+.kds-rechner-pkg-title {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--kds-rechner-text-dark);
+  line-height: 1.3;
+}
+
+.kds-rechner-pkg-desc {
+  font-size: 0.75rem;
+  color: var(--kds-rechner-text-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Price inside tile (like kds-ext-price) */
+.kds-rechner-pkg-price {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-top: 0.25rem;
+}
+
+.kds-rechner-pkg-price--teal    { color: var(--kds-rechner-teal); }
+.kds-rechner-pkg-price--indigo  { color: var(--kds-rechner-indigo); }
+.kds-rechner-pkg-price--violet  { color: var(--kds-rechner-violet); }
+.kds-rechner-pkg-price--emerald { color: var(--kds-rechner-emerald); }
+.kds-rechner-pkg-price--sky     { color: var(--kds-rechner-sky); font-size: 0.8rem; font-weight: 600; }
+
+.kds-rechner-pkg-price-unit {
+  font-size: 0.6875rem;
+  color: var(--kds-rechner-text-muted);
+  font-weight: 400;
+}
+
+/* "bald verfügbar" tag (like kds-tag-coming) */
+.kds-rechner-tag-soon {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  background: rgba(217,119,6,0.1);
+  color: #92400e;
+  white-space: nowrap;
+  margin-top: 0.125rem;
+}
+
+/* ---- Tile selected state (JS adds .is-checked; :has() as progressive enhancement) ---- */
+.kds-rechner-pkg-tile--teal.is-checked,
+.kds-rechner-pkg-tile--teal:has(input:checked) {
+  border-color: var(--kds-rechner-teal);
+  background: var(--kds-rechner-teal-light);
+  box-shadow: 0 0 0 4px rgba(13,148,136,0.10);
+}
+.kds-rechner-pkg-tile--indigo.is-checked,
+.kds-rechner-pkg-tile--indigo:has(input:checked) {
+  border-color: var(--kds-rechner-indigo);
+  background: var(--kds-rechner-indigo-light);
+  box-shadow: 0 0 0 4px rgba(79,70,229,0.10);
+}
+.kds-rechner-pkg-tile--violet.is-checked,
+.kds-rechner-pkg-tile--violet:has(input:checked) {
+  border-color: var(--kds-rechner-violet);
+  background: var(--kds-rechner-violet-light);
+  box-shadow: 0 0 0 4px rgba(124,58,237,0.10);
+}
+.kds-rechner-pkg-tile--emerald.is-checked,
+.kds-rechner-pkg-tile--emerald:has(input:checked) {
+  border-color: var(--kds-rechner-emerald);
+  background: var(--kds-rechner-emerald-light);
+  box-shadow: 0 0 0 4px rgba(5,150,105,0.10);
+}
+.kds-rechner-pkg-tile--sky.is-checked,
+.kds-rechner-pkg-tile--sky:has(input:checked) {
+  border-color: var(--kds-rechner-sky);
+  background: var(--kds-rechner-sky-light);
+}
+
+/* Check visual filled when checked */
+.kds-rechner-pkg-tile--teal.is-checked .kds-rechner-check-visual,
+.kds-rechner-pkg-tile--teal:has(input:checked) .kds-rechner-check-visual {
+  border-color: var(--kds-rechner-teal); background: var(--kds-rechner-teal);
+}
+.kds-rechner-pkg-tile--indigo.is-checked .kds-rechner-check-visual,
+.kds-rechner-pkg-tile--indigo:has(input:checked) .kds-rechner-check-visual {
+  border-color: var(--kds-rechner-indigo); background: var(--kds-rechner-indigo);
+}
+.kds-rechner-pkg-tile--violet.is-checked .kds-rechner-check-visual,
+.kds-rechner-pkg-tile--violet:has(input:checked) .kds-rechner-check-visual {
+  border-color: var(--kds-rechner-violet); background: var(--kds-rechner-violet);
+}
+.kds-rechner-pkg-tile--emerald.is-checked .kds-rechner-check-visual,
+.kds-rechner-pkg-tile--emerald:has(input:checked) .kds-rechner-check-visual {
+  border-color: var(--kds-rechner-emerald); background: var(--kds-rechner-emerald);
+}
+
+/* Checkmark icon shows when checked */
+.kds-rechner-pkg-tile.is-checked .kds-rechner-check-visual svg,
+.kds-rechner-pkg-tile:has(input:checked) .kds-rechner-check-visual svg {
+  display: block;
+}
+
+/* Disabled tile (301/ARS) */
+.kds-rechner-pkg-tile--disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+
+/* ---- Slider section ---- */
+.kds-rechner-slider-section {
+  padding: 1.5rem 2rem 1.75rem;
+}
+
+.kds-rechner-slider-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.125rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.kds-rechner-slider-heading {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--kds-rechner-text-dark);
+}
+
+.kds-rechner-seats-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+
+.kds-rechner-seats-num {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: var(--kds-rechner-teal);
+  line-height: 1;
+}
+
+.kds-rechner-seats-unit {
+  font-size: 0.875rem;
+  color: var(--kds-rechner-text-muted);
+}
+
+.kds-rechner-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 0.875rem;
+}
+
+/* Range input (cross-browser) */
+.kds-rechner-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--kds-rechner-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.kds-rechner-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--kds-rechner-teal);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(13,148,136,0.38);
+  border: 2.5px solid #fff;
+  transition: transform 0.1s;
+}
+
+.kds-rechner-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.kds-rechner-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--kds-rechner-teal);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(13,148,136,0.38);
+  border: 2.5px solid #fff;
+}
+
+.kds-rechner-range:focus-visible {
+  outline: 2px solid var(--kds-rechner-teal);
+  outline-offset: 3px;
+}
+
+/* Numeric input */
+.kds-rechner-num-input {
+  width: 4.25rem;
+  padding: 0.4rem 0.5rem;
+  border: 2px solid var(--kds-rechner-border);
+  border-radius: var(--kds-rechner-radius-md);
+  font-family: var(--kds-rechner-font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--kds-rechner-text-dark);
+  text-align: center;
+  outline: none;
+  background: #fff;
+  -moz-appearance: textfield;
+  appearance: textfield;
+  transition: border-color 0.15s;
+}
+
+.kds-rechner-num-input::-webkit-outer-spin-button,
+.kds-rechner-num-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.kds-rechner-num-input:focus {
+  border-color: var(--kds-rechner-teal);
+}
+
+/* +/- step buttons */
+.kds-rechner-step-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kds-rechner-step-btn {
+  width: 1.875rem;
+  height: 1.375rem;
+  border: 1.5px solid var(--kds-rechner-border);
+  border-radius: var(--kds-rechner-radius-sm);
+  background: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--kds-rechner-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+  padding: 0;
+  font-family: var(--kds-rechner-font-body);
+}
+
+.kds-rechner-step-btn:hover {
+  border-color: var(--kds-rechner-teal);
+  color: var(--kds-rechner-teal);
+  background: var(--kds-rechner-teal-light);
+}
+
+/* Discount info bar */
+.kds-rechner-discount-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  background: var(--kds-rechner-bg);
+  border: 1px solid var(--kds-rechner-border);
+  border-radius: var(--kds-rechner-radius-md);
+  padding: 0.625rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--kds-rechner-text-muted);
+  min-height: 2.5rem;
+}
+
+.kds-rechner-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--kds-rechner-teal-light);
+  color: var(--kds-rechner-teal);
+  border: 1px solid var(--kds-rechner-teal-border);
+}
+
+.kds-rechner-discount-badge--indigo {
+  background: var(--kds-rechner-indigo-light);
+  color: var(--kds-rechner-indigo);
+  border-color: var(--kds-rechner-indigo-border);
+}
+
+.kds-rechner-discount-badge--violet {
+  background: var(--kds-rechner-violet-light);
+  color: var(--kds-rechner-violet);
+  border-color: var(--kds-rechner-violet-border);
+}
+
+.kds-rechner-discount-badge--warn {
+  background: var(--kds-rechner-amber-light);
+  color: var(--kds-rechner-amber);
+  border-color: var(--kds-rechner-amber-border);
+}
+
+.kds-rechner-discount-badge--zero {
+  background: var(--kds-rechner-bg);
+  color: var(--kds-rechner-text-subtle);
+  border-color: var(--kds-rechner-border);
+}
+
+/* ---- Intelligence note ---- */
+.kds-rechner-intelligence-note {
+  display: none;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  background: var(--kds-rechner-emerald-light);
+  border: 1px solid var(--kds-rechner-emerald-border);
+  border-radius: var(--kds-rechner-radius-md);
+  font-size: 0.8125rem;
+  color: #065f46;
+  line-height: 1.5;
+}
+
+.kds-rechner-intelligence-note.is-visible {
+  display: flex;
+}
+
+/* ---- Result card ---- */
+.kds-rechner-result {
+  background: #ffffff;
+  border-radius: var(--kds-rechner-radius-2xl);
+  box-shadow: var(--kds-rechner-shadow-card);
+  overflow: hidden;
+}
+
+/* Dark hero header (matches kds-slide-inner--hero gradient) */
+.kds-rechner-result-head {
+  background: var(--kds-rechner-gradient-hero);
+  padding: 1.75rem 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.kds-rechner-result-head::before {
+  content: '';
+  position: absolute;
+  top: -3rem; right: -3rem;
+  width: 10rem; height: 10rem;
+  border-radius: 50%;
+  background: rgba(13,148,136,0.22);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.kds-rechner-result-head::after {
+  content: '';
+  position: absolute;
+  bottom: -2rem; left: -2rem;
+  width: 7rem; height: 7rem;
+  border-radius: 50%;
+  background: rgba(79,70,229,0.18);
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+/* Label "Geschätzter Preis" (like kds-hero-eyebrow) */
+.kds-rechner-result-eyebrow {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(204,251,241,0.65);
+  margin-bottom: 0.375rem;
+}
+
+/* Big total number (like kds-hero-stat-value) */
+.kds-rechner-result-total {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 3.25rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1;
+  position: relative;
+}
+
+.kds-rechner-result-total-unit {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(204,251,241,0.65);
+  margin-left: 0.5rem;
+}
+
+/* Formula line (monospace, subtle) */
+.kds-rechner-result-formula {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: rgba(204,251,241,0.55);
+  margin-top: 0.5rem;
+  word-break: break-word;
+  position: relative;
+}
+
+.kds-rechner-result-minprice-note {
+  display: inline-block;
+  margin-top: 0.625rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: rgba(217,119,6,0.3);
+  color: #fcd34d;
+  border: 1px solid rgba(217,119,6,0.45);
+  position: relative;
+}
+
+/* Individuell notice (> 120 seats) */
+.kds-rechner-individuell {
+  display: none;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  background: var(--kds-rechner-indigo-light);
+  border-top: 1px solid var(--kds-rechner-indigo-border);
+}
+
+.kds-rechner-individuell.is-visible {
+  display: block;
+}
+
+.kds-rechner-individuell-title {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--kds-rechner-indigo);
+  margin-bottom: 0.375rem;
+}
+
+.kds-rechner-individuell p {
+  font-size: 0.875rem;
+  color: var(--kds-rechner-text-muted);
+  margin: 0;
+}
+
+/* Breakdown rows */
+.kds-rechner-breakdown {
+  padding: 1.25rem 2rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.kds-rechner-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--kds-rechner-bg);
+}
+
+.kds-rechner-breakdown-row:last-child {
+  border-bottom: none;
+}
+
+.kds-rechner-breakdown-label {
+  font-family: var(--kds-rechner-font-head);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--kds-rechner-text-dark);
+}
+
+.kds-rechner-breakdown-note {
+  font-size: 0.6875rem;
+  color: var(--kds-rechner-text-subtle);
+  margin-top: 0.125rem;
+}
+
+.kds-rechner-breakdown-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+/* Formula pill (like kds-calc-formula) */
+.kds-rechner-breakdown-formula {
+  font-family: monospace;
+  font-size: 0.6875rem;
+  background: var(--kds-rechner-bg);
+  color: var(--kds-rechner-text-muted);
+  border-radius: var(--kds-rechner-radius-sm);
+  padding: 0.2rem 0.5rem;
+  white-space: nowrap;
+}
+
+.kds-rechner-breakdown-amount {
+  font-family: var(--kds-rechner-font-head);
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* Discount row */
+.kds-rechner-discount-row {
+  background: rgba(13,148,136,0.05);
+  border-radius: var(--kds-rechner-radius-sm);
+  padding: 0.5rem 0.75rem;
+  margin: 0.125rem -0.5rem;
+}
+
+/* Min price row */
+.kds-rechner-minprice-row {
+  background: rgba(217,119,6,0.06);
+  border-radius: var(--kds-rechner-radius-sm);
+  padding: 0.5rem 0.75rem;
+  margin: 0.125rem -0.5rem;
+}
+
+/* Total summary row */
+.kds-rechner-total-row {
+  border-top: 2px solid var(--kds-rechner-border) !important;
+  margin-top: 0.375rem;
+  padding-top: 0.875rem !important;
+}
+
+/* Empty state */
+.kds-rechner-empty {
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: var(--kds-rechner-text-subtle);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ---- Footer / CTA ---- */
+.kds-rechner-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 2rem 1.5rem;
+  background: var(--kds-rechner-bg);
+  border-top: 1px solid var(--kds-rechner-border);
+}
+
+.kds-rechner-disclaimer {
+  font-size: 0.75rem;
+  color: var(--kds-rechner-text-subtle);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.kds-rechner-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.375rem;
+  border-radius: var(--kds-rechner-radius-xl);
+  background: var(--kds-rechner-teal);
+  color: #fff;
+  font-family: var(--kds-rechner-font-head);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.16s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.kds-rechner-cta-btn:hover {
+  background: #0b7a70;
+  transform: translateY(-1px);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .kds-rechner {
+    padding: 1rem 0.75rem;
+  }
+  .kds-rechner-head {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  .kds-rechner-group-label {
+    padding: 1rem 1.25rem 0.5rem;
+  }
+  .kds-rechner-pkg-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 1rem 1rem;
+    gap: 0.625rem;
+  }
+  .kds-rechner-slider-section {
+    padding: 1.25rem;
+  }
+  .kds-rechner-result-head {
+    padding: 1.375rem 1.25rem 1.25rem;
+  }
+  .kds-rechner-result-total {
+    font-size: 2.5rem;
+  }
+  .kds-rechner-breakdown {
+    padding: 1rem 1.25rem 0.5rem;
+  }
+  .kds-rechner-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+  }
+  .kds-rechner-breakdown-formula {
+    display: none;
+  }
+  .kds-rechner-individuell {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .kds-rechner-pkg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<!-- ================================================================
+     Markup
+     ================================================================ -->
+<div class="kds-rechner-inner">
+
+  <!-- ---- Paketauswahl-Karte ---- -->
+  <div class="kds-rechner-card">
+    <div class="kds-rechner-top-bar" aria-hidden="true"></div>
+
+    <div class="kds-rechner-head">
+      <h2>Angebotsrechner</h2>
+      <p>Wählen Sie Ihre Module und die Anzahl der Seats — der Preis wird sofort berechnet.</p>
+    </div>
+
+    <!-- Kernmodule -->
+    <div class="kds-rechner-group-label" role="heading" aria-level="3">Kernmodule</div>
+    <div class="kds-rechner-pkg-grid" role="group" aria-label="Kernmodule">
+
+      <!-- assisto Care Sucht -->
+      <label class="kds-rechner-pkg-tile kds-rechner-pkg-tile--teal is-checked"
+             role="checkbox" aria-checked="true">
+        <input type="checkbox" class="kds-rechner-pkg-check" value="care" checked
+               aria-label="assisto Care Sucht auswählen">
+        <div class="kds-rechner-pkg-tile-inner">
+          <div class="kds-rechner-pkg-tile-top">
+            <div class="kds-rechner-pkg-icon kds-rechner-pkg-icon--teal" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                <path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+              </svg>
+            </div>
+            <div class="kds-rechner-check-visual" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kds-rechner-pkg-title">assisto Care Sucht</div>
+          <div class="kds-rechner-pkg-desc">Kerndokumentation, Behandlungsverläufe, Leistungserfassung</div>
+          <div>
+            <div class="kds-rechner-pkg-price kds-rechner-pkg-price--teal">4,50&thinsp;€</div>
+            <div class="kds-rechner-pkg-price-unit">je Seat&thinsp;/&thinsp;Monat</div>
+          </div>
+        </div>
+      </label>
+
+      <!-- assisto KDS Sucht -->
+      <label class="kds-rechner-pkg-tile kds-rechner-pkg-tile--indigo"
+             role="checkbox" aria-checked="false">
+        <input type="checkbox" class="kds-rechner-pkg-check" value="kds"
+               aria-label="assisto KDS Sucht auswählen">
+        <div class="kds-rechner-pkg-tile-inner">
+          <div class="kds-rechner-pkg-tile-top">
+            <div class="kds-rechner-pkg-icon kds-rechner-pkg-icon--indigo" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M3 5V19A9 3 0 0 0 21 19V5"/>
+                <path d="M3 12A9 3 0 0 0 21 12"/>
+              </svg>
+            </div>
+            <div class="kds-rechner-check-visual" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kds-rechner-pkg-title">assisto KDS Sucht</div>
+          <div class="kds-rechner-pkg-desc">KDS-Dokumentation; baut auf assisto Care Sucht auf</div>
+          <div>
+            <div class="kds-rechner-pkg-price kds-rechner-pkg-price--indigo">3,50&thinsp;€</div>
+            <div class="kds-rechner-pkg-price-unit">je Seat&thinsp;/&thinsp;Monat</div>
+          </div>
+        </div>
+      </label>
+
+    </div>
+
+    <!-- Erweiterungen -->
+    <div class="kds-rechner-group-label" role="heading" aria-level="3">Erweiterungen</div>
+    <div class="kds-rechner-pkg-grid" role="group" aria-label="Erweiterungen">
+
+      <!-- assisto Connect -->
+      <label class="kds-rechner-pkg-tile kds-rechner-pkg-tile--violet"
+             role="checkbox" aria-checked="false">
+        <input type="checkbox" class="kds-rechner-pkg-check" value="connect"
+               aria-label="assisto Connect auswählen">
+        <div class="kds-rechner-pkg-tile-inner">
+          <div class="kds-rechner-pkg-tile-top">
+            <div class="kds-rechner-pkg-icon kds-rechner-pkg-icon--violet" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+              </svg>
+            </div>
+            <div class="kds-rechner-check-visual" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kds-rechner-pkg-title">assisto Connect</div>
+          <div class="kds-rechner-pkg-desc">Online-, Mail- &amp; Messenger&shy;beratung, Termin&shy;management</div>
+          <div>
+            <div class="kds-rechner-pkg-price kds-rechner-pkg-price--violet">9,50&thinsp;€</div>
+            <div class="kds-rechner-pkg-price-unit">je Connect-Seat&thinsp;/&thinsp;Monat</div>
+          </div>
+        </div>
+      </label>
+
+      <!-- assisto Intelligence -->
+      <label class="kds-rechner-pkg-tile kds-rechner-pkg-tile--emerald"
+             role="checkbox" aria-checked="false">
+        <input type="checkbox" class="kds-rechner-pkg-check" value="intelligence"
+               aria-label="assisto Intelligence auswählen">
+        <div class="kds-rechner-pkg-tile-inner">
+          <div class="kds-rechner-pkg-tile-top">
+            <div class="kds-rechner-pkg-icon kds-rechner-pkg-icon--emerald" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 8V4H8"/>
+                <rect width="16" height="12" x="4" y="8" rx="2"/>
+                <path d="M2 14h2"/><path d="M20 14h2"/>
+                <path d="M15 13v2"/><path d="M9 13v2"/>
+              </svg>
+            </div>
+            <div class="kds-rechner-check-visual" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kds-rechner-pkg-title">assisto Intelligence</div>
+          <div class="kds-rechner-pkg-desc">KI-Frontdoor, Routing, Zusammen&shy;fassungen&thinsp;— Token separat</div>
+          <div>
+            <div class="kds-rechner-pkg-price kds-rechner-pkg-price--emerald">ab 119&thinsp;€</div>
+            <div class="kds-rechner-pkg-price-unit">/&thinsp;Monat zzgl. KI-Token</div>
+          </div>
+        </div>
+      </label>
+
+      <!-- assisto 301 / ARS (bald verfügbar) -->
+      <label class="kds-rechner-pkg-tile kds-rechner-pkg-tile--sky kds-rechner-pkg-tile--disabled"
+             role="checkbox" aria-checked="false" aria-disabled="true">
+        <input type="checkbox" class="kds-rechner-pkg-check" value="ars" disabled
+               aria-label="assisto 301 / ARS – noch nicht verfügbar">
+        <div class="kds-rechner-pkg-tile-inner">
+          <div class="kds-rechner-pkg-tile-top">
+            <div class="kds-rechner-pkg-icon kds-rechner-pkg-icon--sky" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/>
+                <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
+              </svg>
+            </div>
+            <span class="kds-rechner-tag-soon">ab Mitte Aug. 2026</span>
+          </div>
+          <div class="kds-rechner-pkg-title">assisto 301&thinsp;/&thinsp;ARS</div>
+          <div class="kds-rechner-pkg-desc">&sect;301-Schnitt&shy;stelle, Erfassung &amp; Abrechnung&thinsp;— Preis folgt ab Mitte August 2026</div>
+          <div>
+            <div class="kds-rechner-pkg-price kds-rechner-pkg-price--sky">Preis folgt</div>
+            <div class="kds-rechner-pkg-price-unit">nicht in Summe enthalten</div>
+          </div>
+        </div>
+      </label>
+
+    </div>
+  </div><!-- /.kds-rechner-card (Paketauswahl) -->
+
+  <!-- ---- Seat-Slider-Karte ---- -->
+  <div class="kds-rechner-card">
+    <div class="kds-rechner-slider-section">
+      <div class="kds-rechner-slider-header">
+        <span class="kds-rechner-slider-heading">Anzahl Seats (aktive Nutzer:innen)</span>
+        <div class="kds-rechner-seats-display" aria-live="polite" aria-atomic="true">
+          <span class="kds-rechner-seats-num">10</span>
+          <span class="kds-rechner-seats-unit">Seats</span>
+        </div>
+      </div>
+
+      <div class="kds-rechner-slider-row">
+        <input type="range" class="kds-rechner-range"
+               min="1" max="150" value="10" step="1"
+               aria-label="Anzahl Seats" aria-valuemin="1" aria-valuemax="150" aria-valuenow="10">
+        <input type="number" class="kds-rechner-num-input"
+               min="1" max="150" value="10" aria-label="Seats direkt eingeben">
+        <div class="kds-rechner-step-btns" aria-hidden="true">
+          <button class="kds-rechner-step-btn kds-rechner-step-up" tabindex="-1"
+                  title="Seat hinzufügen">+</button>
+          <button class="kds-rechner-step-btn kds-rechner-step-down" tabindex="-1"
+                  title="Seat entfernen">&minus;</button>
+        </div>
+      </div>
+
+      <div class="kds-rechner-discount-bar" aria-live="polite" aria-atomic="true">
+        <!-- JS füllt diesen Bereich -->
+      </div>
+    </div>
+  </div><!-- /.kds-rechner-card (Slider) -->
+
+  <!-- ---- Intelligence-Hinweis (bei Auswahl sichtbar) ---- -->
+  <div class="kds-rechner-intelligence-note" role="note">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+         aria-hidden="true" style="flex-shrink:0; margin-top:0.125rem;">
+      <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+    </svg>
+    <span>Die KI-Token-Kosten für assisto Intelligence fallen <strong>zusätzlich</strong> an und sind in der Gesamtsumme nicht enthalten. Die tatsächlichen Kosten hängen vom individuellen Nutzungsvolumen ab.</span>
+  </div>
+
+  <!-- ---- Ergebnis-Karte ---- -->
+  <div class="kds-rechner-result">
+    <div class="kds-rechner-result-head">
+      <div class="kds-rechner-result-eyebrow">Geschätzter Preis</div>
+      <div>
+        <span class="kds-rechner-result-total">—</span>
+        <span class="kds-rechner-result-total-unit"></span>
+      </div>
+      <div class="kds-rechner-result-formula"></div>
+      <div class="kds-rechner-result-minprice-area"></div>
+    </div>
+
+    <!-- Individuell-Hinweis (ab 121 Seats) -->
+    <div class="kds-rechner-individuell">
+      <div class="kds-rechner-individuell-title">Individuelles Angebot</div>
+      <p>Ab 121 Seats erstellen wir ein maßgeschneidertes Angebot. Bitte nehmen Sie Kontakt auf.</p>
+    </div>
+
+    <!-- Aufschlüsselung -->
+    <div class="kds-rechner-breakdown" aria-live="polite" aria-atomic="true">
+      <div class="kds-rechner-empty">
+        Bitte wählen Sie mindestens ein Modul aus, um die Berechnung zu starten.
+      </div>
+    </div>
+
+    <!-- Footer mit CTA -->
+    <div class="kds-rechner-footer">
+      <p class="kds-rechner-disclaimer">
+        Alle Preise netto, unverbindliche Berechnung, finale Angebote auf Anfrage.<br>
+        Mindestpreise: nur Care&thinsp;99&thinsp;€&thinsp;/&thinsp;Monat&ensp;&middot;&ensp;Care + KDS&thinsp;149&thinsp;€&thinsp;/&thinsp;Monat netto.
+      </p>
+      <a href="mailto:info@assisto.online" class="kds-rechner-cta-btn"
+         aria-label="Angebot anfragen per E-Mail">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Angebot anfragen
+      </a>
+    </div>
+  </div><!-- /.kds-rechner-result -->
+
+</div><!-- /.kds-rechner-inner -->
+
+<script>
+(function () {
+  'use strict';
+
+  /* Bindet jede .kds-rechner-Instanz separat – mehrfache Einbindung möglich. */
+  var root = document.currentScript
+    ? document.currentScript.closest('.kds-rechner')
+    : null;
+
+  /* Fallback für Browser ohne currentScript im Inline-Script */
+  if (!root) {
+    var allRechner = document.querySelectorAll('.kds-rechner');
+    root = allRechner[allRechner.length - 1];
+  }
+  if (!root) return;
+
+  /* Verhindert Doppel-Init falls das Snippet zweimal im DOM landet */
+  if (root.dataset.kdsRechnerInit) return;
+  root.dataset.kdsRechnerInit = '1';
+
+  /* ------------------------------------------------------------------ */
+  /* Preistabelle                                                        */
+  /* ------------------------------------------------------------------ */
+  var SOCKET = 49;
+
+  var MODULES = {
+    care:         { price: 4.50, label: 'assisto Care Sucht',   seatBased: true  },
+    kds:          { price: 3.50, label: 'assisto KDS Sucht',    seatBased: true  },
+    connect:      { price: 9.50, label: 'assisto Connect',      seatBased: true  },
+    intelligence: { price: 119,  label: 'assisto Intelligence', seatBased: false, flat: true },
+    ars:          { price: null,  label: 'assisto 301 / ARS',   disabled: true   }
+  };
+
+  /* Rabattstufen auf Seat-basierte Module (Care, KDS, Connect) */
+  var TIERS = [
+    { min: 1,   max: 5,        rate: 0,    label: 'Kein Rabatt',        color: 'zero'   },
+    { min: 6,   max: 15,       rate: 0.05, label: '5 % Rabatt',         color: ''       },
+    { min: 16,  max: 30,       rate: 0.10, label: '10 % Rabatt',        color: 'indigo' },
+    { min: 31,  max: 65,       rate: 0.15, label: '15 % Rabatt',        color: 'violet' },
+    { min: 66,  max: 120,      rate: 0.20, label: '20 % Rabatt',        color: 'violet' },
+    { min: 121, max: Infinity, rate: null, label: 'Individuell anfragen', color: 'warn' }
+  ];
+
+  /* Mindestpreise (gelten für: Sockel + Care + KDS zusammen) */
+  var MIN_CARE_ONLY = 99;
+  var MIN_CARE_KDS  = 149;
+
+  /* ------------------------------------------------------------------ */
+  /* DOM-Referenzen (relativ zu root, kein globales document.getElementById) */
+  /* ------------------------------------------------------------------ */
+  var rangeEl      = root.querySelector('.kds-rechner-range');
+  var numEl        = root.querySelector('.kds-rechner-num-input');
+  var seatsNum     = root.querySelector('.kds-rechner-seats-num');
+  var discBar      = root.querySelector('.kds-rechner-discount-bar');
+  var stepUp       = root.querySelector('.kds-rechner-step-up');
+  var stepDown     = root.querySelector('.kds-rechner-step-down');
+  var totalEl      = root.querySelector('.kds-rechner-result-total');
+  var totalUnit    = root.querySelector('.kds-rechner-result-total-unit');
+  var formulaEl    = root.querySelector('.kds-rechner-result-formula');
+  var minArea      = root.querySelector('.kds-rechner-result-minprice-area');
+  var individuell  = root.querySelector('.kds-rechner-individuell');
+  var breakdownEl  = root.querySelector('.kds-rechner-breakdown');
+  var intellNote   = root.querySelector('.kds-rechner-intelligence-note');
+
+  /* ------------------------------------------------------------------ */
+  /* Hilfsfunktionen                                                     */
+  /* ------------------------------------------------------------------ */
+  function getTier(seats) {
+    for (var i = 0; i < TIERS.length; i++) {
+      if (seats >= TIERS[i].min && seats <= TIERS[i].max) return TIERS[i];
+    }
+    return TIERS[TIERS.length - 1];
+  }
+
+  function getNextTier(seats) {
+    for (var i = 0; i < TIERS.length - 1; i++) {
+      if (seats >= TIERS[i].min && seats <= TIERS[i].max) {
+        var nx = TIERS[i + 1];
+        if (nx.rate !== null) {
+          return { min: nx.min, ratePct: nx.rate * 100, diff: nx.min - seats };
+        }
+        return null;
+      }
+    }
+    return null;
+  }
+
+  function formatEur(v) {
+    return v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  }
+
+  function fmtDec(v) {
+    return v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function getChecked() {
+    var sel = {};
+    root.querySelectorAll('.kds-rechner-pkg-check').forEach(function (cb) {
+      if (cb.checked && !cb.disabled) sel[cb.value] = true;
+    });
+    return sel;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Rabatt-Infobar aktualisieren                                        */
+  /* ------------------------------------------------------------------ */
+  function updateDiscBar(seats) {
+    var tier = getTier(seats);
+    var next = getNextTier(seats);
+
+    var badgeClass = 'kds-rechner-discount-badge kds-rechner-discount-badge--' + tier.color;
+    var badge = '<span class="' + escHtml(badgeClass) + '">' + escHtml(tier.label) + '</span>';
+
+    var hint = '';
+    if (next) {
+      hint = 'Noch ' + next.diff + ' Seat' +
+             (next.diff !== 1 ? 's' : '') +
+             ' bis ' + next.ratePct + ' % ab ' + next.min + ' Seats';
+    } else if (tier.rate === null) {
+      hint = 'Bitte nehmen Sie direkt Kontakt für ein individuelles Angebot auf.';
+    }
+
+    discBar.innerHTML = badge + (hint ? '<span style="color:var(--kds-rechner-text-muted);">' + hint + '</span>' : '');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Hauptberechnung                                                     */
+  /* ------------------------------------------------------------------ */
+  function recalc() {
+    var seats = Math.max(1, Math.min(150, parseInt(rangeEl.value) || 1));
+    seatsNum.textContent = seats;
+    rangeEl.setAttribute('aria-valuenow', seats);
+    updateDiscBar(seats);
+
+    var sel = getChecked();
+    var hasAny = Object.keys(sel).length > 0;
+
+    /* Intelligence-Hinweis */
+    if (sel.intelligence) {
+      intellNote.classList.add('is-visible');
+    } else {
+      intellNote.classList.remove('is-visible');
+    }
+
+    /* Kein Modul gewählt */
+    if (!hasAny) {
+      totalEl.textContent = '—';
+      totalUnit.textContent = '';
+      formulaEl.textContent = '';
+      minArea.innerHTML = '';
+      individuell.classList.remove('is-visible');
+      breakdownEl.innerHTML =
+        '<div class="kds-rechner-empty">Bitte wählen Sie mindestens ein Modul aus, um die Berechnung zu starten.</div>';
+      return;
+    }
+
+    var tier = getTier(seats);
+
+    /* Ab 121 Seats: kein Auto-Preis */
+    if (tier.rate === null) {
+      totalEl.textContent = 'Auf Anfrage';
+      totalUnit.textContent = '';
+      formulaEl.textContent = 'Ab 121 Seats: individuelles Angebot';
+      minArea.innerHTML = '';
+      individuell.classList.add('is-visible');
+      breakdownEl.innerHTML = '';
+      return;
+    }
+    individuell.classList.remove('is-visible');
+
+    var disc     = tier.rate;
+    var total    = SOCKET;
+    var coreCost = SOCKET;       /* Sockel + Care + KDS für Mindestpreis-Check */
+    var formulaParts = ['49 €'];
+    var rows     = [];
+
+    /* --- Seat-basierte Module --- */
+    ['care', 'kds', 'connect'].forEach(function (key) {
+      if (!sel[key]) return;
+      var m       = MODULES[key];
+      var effUnit = m.price * (1 - disc);
+      var line    = effUnit * seats;
+      total      += line;
+      if (key === 'care' || key === 'kds') coreCost += line;
+
+      var discStr = disc > 0
+        ? ' (− ' + (disc * 100).toFixed(0) + ' %)'
+        : '';
+      var formula = seats + ' × ' + fmtDec(effUnit) + ' €' + discStr;
+      formulaParts.push(formula);
+
+      var color = key === 'care' ? 'var(--kds-rechner-teal)'
+                : key === 'kds' ? 'var(--kds-rechner-indigo)'
+                                 : 'var(--kds-rechner-violet)';
+      rows.push({ label: m.label, formula: formula, amount: line, color: color });
+    });
+
+    /* --- Intelligence (Fixbetrag, kein Seat-Rabatt) --- */
+    if (sel.intelligence) {
+      total += 119;
+      formulaParts.push('119 €');
+      rows.push({
+        label:   'assisto Intelligence',
+        formula: 'ab 119 € / Monat (Fixbetrag)',
+        amount:  119,
+        color:   'var(--kds-rechner-emerald)',
+        note:    'KI-Token-Kosten fallen zusätzlich an und sind nicht enthalten.'
+      });
+    }
+
+    /* --- Mindestpreis prüfen --- */
+    var minPrice  = null;
+    var minLabel  = '';
+    if (sel.care && sel.kds)        { minPrice = MIN_CARE_KDS;  minLabel = 'Care + KDS'; }
+    else if (sel.care && !sel.kds)  { minPrice = MIN_CARE_ONLY; minLabel = 'Care';                  }
+
+    var minApplied = false;
+    var minDiff    = 0;
+    if (minPrice !== null && coreCost < minPrice) {
+      minDiff    = minPrice - coreCost;
+      total     += minDiff;
+      minApplied = true;
+    }
+
+    /* --- Ausgabe --- */
+    totalEl.textContent  = formatEur(total);
+    totalUnit.textContent = 'netto / Monat';
+    formulaEl.textContent = '= ' + formulaParts.join(' + ');
+
+    if (minApplied) {
+      minArea.innerHTML =
+        '<span class="kds-rechner-result-minprice-note">' +
+        'Abrechnung über Mindestpreis (' + minPrice + ' € ' + minLabel + ')' +
+        '</span>';
+    } else {
+      minArea.innerHTML = '';
+    }
+
+    /* --- Aufschlüsselung bauen --- */
+    var html = '';
+
+    /* Sockelpreis */
+    html += mkRow('Sockelpreis', '49 € (immer enthalten)', 49, 'var(--kds-rechner-teal)', '');
+
+    /* Module */
+    rows.forEach(function (r) {
+      html += mkRow(r.label, r.formula, r.amount, r.color, r.note || '');
+    });
+
+    /* Rabatt-Zeile (Seat-Module, wenn Rabatt > 0) */
+    var hasSeatSel = sel.care || sel.kds || sel.connect;
+    if (disc > 0 && hasSeatSel) {
+      var discAmt = 0;
+      ['care', 'kds', 'connect'].forEach(function (k) {
+        if (sel[k]) discAmt += MODULES[k].price * disc * seats;
+      });
+      html += '<div class="kds-rechner-breakdown-row kds-rechner-discount-row">' +
+        '<div><div class="kds-rechner-breakdown-label" style="color:var(--kds-rechner-teal);">' +
+        'Mengenrabatt (' + (disc * 100).toFixed(0) + ' %)</div></div>' +
+        '<div class="kds-rechner-breakdown-right">' +
+        '<div class="kds-rechner-breakdown-amount" style="color:var(--kds-rechner-teal);">' +
+        '− ' + formatEur(discAmt) + '</div></div></div>';
+    }
+
+    /* Mindestpreis-Zeile */
+    if (minApplied) {
+      html += '<div class="kds-rechner-breakdown-row kds-rechner-minprice-row">' +
+        '<div><div class="kds-rechner-breakdown-label" style="color:var(--kds-rechner-amber);">' +
+        'Mindestpreis ' + minLabel + '</div>' +
+        '<div class="kds-rechner-breakdown-note">Berechnete Kernsumme liegt unter ' +
+        minPrice + ' € netto</div></div>' +
+        '<div class="kds-rechner-breakdown-right">' +
+        '<div class="kds-rechner-breakdown-amount" style="color:var(--kds-rechner-amber);">' +
+        '+ ' + formatEur(minDiff) + '</div></div></div>';
+    }
+
+    /* Gesamt */
+    html += '<div class="kds-rechner-breakdown-row kds-rechner-total-row">' +
+      '<div><div class="kds-rechner-breakdown-label" style="font-size:1rem;">Gesamt netto / Monat</div></div>' +
+      '<div class="kds-rechner-breakdown-right">' +
+      '<div class="kds-rechner-breakdown-amount" style="font-size:1.25rem;color:var(--kds-rechner-teal);">' +
+      formatEur(total) + '</div></div></div>';
+
+    breakdownEl.innerHTML = html;
+  }
+
+  /* Helper: eine Breakdown-Zeile rendern */
+  function mkRow(label, formula, amount, color, note) {
+    return '<div class="kds-rechner-breakdown-row">' +
+      '<div>' +
+        '<div class="kds-rechner-breakdown-label">' + escHtml(label) + '</div>' +
+        (note ? '<div class="kds-rechner-breakdown-note">' + escHtml(note) + '</div>' : '') +
+      '</div>' +
+      '<div class="kds-rechner-breakdown-right">' +
+        (formula ? '<div class="kds-rechner-breakdown-formula">' + escHtml(formula) + '</div>' : '') +
+        '<div class="kds-rechner-breakdown-amount" style="color:' + color + ';">' +
+          formatEur(amount) +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Tile-Toggle-Logik                                                   */
+  /* ------------------------------------------------------------------ */
+  function syncTile(tile) {
+    var cb = tile.querySelector('input[type="checkbox"]');
+    if (!cb) return;
+    var on = cb.checked;
+    tile.classList.toggle('is-checked', on);
+    tile.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+
+  root.querySelectorAll('.kds-rechner-pkg-tile').forEach(function (tile) {
+    var cb = tile.querySelector('input[type="checkbox"]');
+    if (!cb || cb.disabled) return;
+
+    /* Click auf das gesamte Tile (außer dem Checkbox-Element selbst) */
+    tile.addEventListener('click', function (e) {
+      if (e.target === cb) return;   /* checkbox-click wird via change behandelt */
+      e.preventDefault();
+      cb.checked = !cb.checked;
+      syncTile(tile);
+      recalc();
+    });
+
+    /* Keyboard (Leertaste) */
+    tile.setAttribute('tabindex', '0');
+    tile.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        cb.checked = !cb.checked;
+        syncTile(tile);
+        recalc();
+      }
+    });
+
+    /* Direktes Checkbox-Change (z.B. Tab + Leertaste auf verstecktem Input) */
+    cb.addEventListener('change', function () {
+      syncTile(tile);
+      recalc();
+    });
+
+    /* Initialer Zustand */
+    syncTile(tile);
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Slider ↔ Zahlenfeld synchronisieren                                 */
+  /* ------------------------------------------------------------------ */
+  function clampSeats(v) {
+    return Math.max(1, Math.min(150, parseInt(v) || 1));
+  }
+
+  function applySeats(v) {
+    v = clampSeats(v);
+    rangeEl.value = v;
+    numEl.value   = v;
+    seatsNum.textContent = v;
+    recalc();
+  }
+
+  rangeEl.addEventListener('input', function () { applySeats(rangeEl.value); });
+  numEl.addEventListener('input',   function () { applySeats(numEl.value);  });
+  numEl.addEventListener('change',  function () { applySeats(numEl.value);  });
+
+  stepUp.addEventListener('click',   function () { applySeats(parseInt(rangeEl.value) + 1); });
+  stepDown.addEventListener('click', function () { applySeats(parseInt(rangeEl.value) - 1); });
+
+  /* ------------------------------------------------------------------ */
+  /* Initialer Render                                                    */
+  /* ------------------------------------------------------------------ */
+  recalc();
+
+})();
+</script>
+</div>
