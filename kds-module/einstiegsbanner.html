@@ -1,0 +1,537 @@
+<div class="kds-banner">
+<style>
+/* ============================================================
+   assisto KDS Sucht – Einstiegsbanner
+   Eigenständiges TYPO3-HTML-Content-Element (kein ext. CSS/JS)
+   Scoped unter .kds-banner – alle Selektoren verschachtelt
+   ============================================================
+
+   Farbwerte aus Screenshot (assisto.online Hero-Stilvariante) abgeleitet:
+   Sektion-BG:          #f3f5f7  — sehr helles kühles Grau
+   Headline:            #1e293b  — dunkles Anthrazit/Slate (≈ slate-800)
+   Fließtext:           #475569  — mittelgraues Slate (≈ slate-600)
+   Breadcrumb-subtil:   #6b7280  — helleres Gray (≈ gray-500)
+   Akzentblau:          #2563eb  — mittelhelles Blau (≈ blue-600)
+   Badge-BG:            #eff6ff  — sehr helles Blau (≈ blue-50)
+   Illus.-Kreis innen:  #cde4f4  — weiches Blau-Grau
+*/
+
+.kds-banner *,
+.kds-banner *::before,
+.kds-banner *::after {
+  box-sizing: border-box;
+}
+
+.kds-banner {
+  /* Design Tokens – lokal, kein Import nötig */
+  --kds-banner-bg:            #f3f5f7;
+  --kds-banner-text-dark:     #1e293b;
+  --kds-banner-text-muted:    #475569;
+  --kds-banner-text-subtle:   #6b7280;
+  --kds-banner-accent:        #2563eb;
+  --kds-banner-accent-hover:  #1d4ed8;
+  --kds-banner-badge-bg:      #eff6ff;
+  --kds-banner-badge-border:  rgba(37, 99, 235, 0.2);
+  --kds-banner-border-light:  #dde5f0;
+  --kds-banner-illus-c1:      #cde4f4;
+  --kds-banner-illus-c2:      #ddeef8;
+  --kds-banner-illus-c3:      #edf6fc;
+  --kds-banner-font:          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                              "Helvetica Neue", Arial, sans-serif;
+
+  background: var(--kds-banner-bg);
+  font-family: var(--kds-banner-font);
+  color: var(--kds-banner-text-dark);
+  padding: 2.5rem 1.5rem 3.25rem;
+}
+
+/* ---- Inner container ---- */
+.kds-banner-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---- Breadcrumb ---- */
+.kds-banner-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 2.25rem;
+  font-size: 0.8125rem;
+  color: var(--kds-banner-text-subtle);
+  line-height: 1;
+}
+
+.kds-banner-breadcrumb a {
+  color: var(--kds-banner-accent);
+  text-decoration: none;
+  font-weight: 400;
+  line-height: 1;
+  transition: opacity 0.15s;
+}
+
+.kds-banner-breadcrumb a:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+.kds-banner-breadcrumb-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--kds-banner-text-subtle);
+  margin: 0 0.125rem;
+  flex-shrink: 0;
+}
+
+/* ---- Two-column grid ---- */
+.kds-banner-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .kds-banner-layout {
+    grid-template-columns: 57fr 43fr;
+    gap: 3rem;
+  }
+}
+
+/* ---- Text column ---- */
+.kds-banner-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.375rem;
+}
+
+/* ---- Badge (wie im Screenshot: abgerundet, leichter Hintergrund) ---- */
+.kds-banner-badge {
+  display: inline-block;
+  padding: 0.3rem 0.875rem;
+  border-radius: 0.375rem;
+  background: var(--kds-banner-badge-bg);
+  border: 1px solid var(--kds-banner-badge-border);
+  color: var(--kds-banner-accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+/* ---- Headline ---- */
+.kds-banner-headline {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--kds-banner-text-dark);
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 640px) {
+  .kds-banner-headline {
+    font-size: 1.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .kds-banner-headline {
+    font-size: 1.625rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ---- Body text ---- */
+.kds-banner-body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--kds-banner-text-muted);
+  max-width: 46rem;
+}
+
+/* ---- CTA button (outline/pill – exakt wie Screenshot) ---- */
+.kds-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.625rem;
+  border: 1.75px solid var(--kds-banner-accent);
+  border-radius: 9999px;
+  color: var(--kds-banner-accent);
+  background: transparent;
+  font-family: var(--kds-banner-font);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.kds-banner-cta:hover {
+  background: var(--kds-banner-accent);
+  color: #ffffff;
+  border-color: var(--kds-banner-accent);
+}
+
+.kds-banner-cta:active {
+  background: var(--kds-banner-accent-hover);
+  border-color: var(--kds-banner-accent-hover);
+  color: #ffffff;
+}
+
+/* ---- Illustration column ---- */
+.kds-banner-illus-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Illustration auf Mobile ausblenden (spart Platz, verhindert Clipping) */
+@media (max-width: 899px) {
+  .kds-banner-illus-col {
+    display: none;
+  }
+}
+
+.kds-banner-illus-wrap {
+  width: 100%;
+  max-width: 430px;
+}
+
+.kds-banner-illus-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+</style>
+
+<!-- ================================================================
+     Markup
+     ================================================================ -->
+<div class="kds-banner-container">
+
+  <!-- Breadcrumb -->
+  <nav class="kds-banner-breadcrumb" aria-label="Breadcrumb-Navigation">
+    <a href="#">Home</a>
+    <span class="kds-banner-breadcrumb-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 18 6-6-6-6"/>
+      </svg>
+    </span>
+    <a href="#">Lösungen</a>
+  </nav>
+
+  <!-- Zweispaltiges Layout -->
+  <div class="kds-banner-layout">
+
+    <!-- Textspalte (links) -->
+    <div class="kds-banner-text">
+
+      <span class="kds-banner-badge">KDS Sucht &amp; Suchthilfestatistik</span>
+
+      <h1 class="kds-banner-headline">
+        Die Deutsche Suchthilfestatistik –<wbr>
+        digital, korrekt, ohne Mehraufwand
+      </h1>
+
+      <p class="kds-banner-body">
+        Validierung, Auswertung und Export für die Deutsche Suchthilfestatistik kosten in
+        vielen Einrichtungen wertvolle Arbeitszeit. assisto KDS Sucht übernimmt Erfassung,
+        Qualitätsprüfung und Export automatisiert – integriert in Ihre bestehende
+        Klient:innenakte, transparent in der Abrechnung und jederzeit erweiterbar um
+        Beratung, Kommunikation und KI-Unterstützung.
+      </p>
+
+      <a href="#" class="kds-banner-cta"
+         aria-label="Jetzt unverbindlich anfragen">
+        Jetzt unverbindlich anfragen
+      </a>
+
+    </div><!-- /.kds-banner-text -->
+
+    <!-- Illustrationsspalte (rechts) -->
+    <div class="kds-banner-illus-col" aria-hidden="true">
+      <!--
+        Platzhalter-Illustration (abstraktes SVG, kein fremdes Artwork).
+        Für das finale Asset ersetzen durch:
+          <img src="/fileadmin/…/kds-sucht-banner.svg"
+               alt="Illustration: Digitale KDS-Dokumentation"
+               width="430" height="370">
+      -->
+      <div class="kds-banner-illus-wrap">
+        <svg class="kds-banner-illus-svg"
+             viewBox="0 0 480 400"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Abstrakte Illustration: digitale Dokumentation und Statistik">
+
+          <!--
+            Hintergrundkreis: drei konzentrische Kreise simulieren
+            einen weichen Radialverlauf (kein <defs> nötig → multi-instance-sicher)
+          -->
+          <circle cx="242" cy="198" r="192" fill="#edf6fc" opacity="0.55"/>
+          <circle cx="242" cy="198" r="152" fill="#ddeef8" opacity="0.65"/>
+          <circle cx="242" cy="198" r="108" fill="#cde4f4" opacity="0.55"/>
+
+          <!--
+            ================================================================
+            Linke Karte: Klient:innenakte / KDS-Formular
+            ================================================================
+          -->
+
+          <!-- Karten-Schatten (leichte Verschiebung) -->
+          <rect x="68" y="88" width="174" height="228" rx="12"
+                fill="rgba(37,99,235,0.05)"/>
+
+          <!-- Karten-Fläche -->
+          <rect x="64" y="84" width="174" height="228" rx="12"
+                fill="#ffffff"
+                stroke="#dde5f0" stroke-width="1.5"/>
+
+          <!-- Clipboard-Haken oben -->
+          <rect x="128" y="76" width="48" height="18" rx="9"
+                fill="#c7ddf4"/>
+          <rect x="137" y="79" width="30" height="12" rx="6"
+                fill="#94b8e0" opacity="0.7"/>
+
+          <!-- Header-Bereich der Karte -->
+          <rect x="76" y="100" width="150" height="30" rx="6"
+                fill="rgba(37,99,235,0.055)"/>
+          <!-- Karten-Titel-Zeilen -->
+          <rect x="86" y="108" width="72" height="7" rx="3.5"
+                fill="#2563eb" opacity="0.38"/>
+          <rect x="86" y="119" width="46" height="5" rx="2.5"
+                fill="#94b4d8" opacity="0.45"/>
+
+          <!-- Trennlinie -->
+          <line x1="76" y1="140" x2="226" y2="140"
+                stroke="#e8eef6" stroke-width="1"/>
+
+          <!-- Zeile 1 – ausgefüllt ✓ -->
+          <rect x="86" y="149" width="13" height="13" rx="3"
+                fill="rgba(37,99,235,0.08)"
+                stroke="rgba(37,99,235,0.28)" stroke-width="1"/>
+          <path d="M88.5 155.5 l3.5 3.5 5.5-6"
+                stroke="#2563eb" stroke-width="1.75"
+                fill="none" stroke-linecap="round" stroke-linejoin="round"
+                opacity="0.85"/>
+          <rect x="106" y="152" width="78" height="6" rx="3"
+                fill="#94b4d8" opacity="0.4"/>
+          <rect x="192" y="152" width="22" height="6" rx="3"
+                fill="#2563eb" opacity="0.22"/>
+
+          <!-- Zeile 2 – ausgefüllt ✓ -->
+          <rect x="86" y="170" width="13" height="13" rx="3"
+                fill="rgba(37,99,235,0.08)"
+                stroke="rgba(37,99,235,0.28)" stroke-width="1"/>
+          <path d="M88.5 176.5 l3.5 3.5 5.5-6"
+                stroke="#2563eb" stroke-width="1.75"
+                fill="none" stroke-linecap="round" stroke-linejoin="round"
+                opacity="0.85"/>
+          <rect x="106" y="173" width="60" height="6" rx="3"
+                fill="#94b4d8" opacity="0.4"/>
+          <rect x="174" y="173" width="34" height="6" rx="3"
+                fill="#2563eb" opacity="0.22"/>
+
+          <!-- Zeile 3 – ausgefüllt ✓ -->
+          <rect x="86" y="191" width="13" height="13" rx="3"
+                fill="rgba(37,99,235,0.08)"
+                stroke="rgba(37,99,235,0.28)" stroke-width="1"/>
+          <path d="M88.5 197.5 l3.5 3.5 5.5-6"
+                stroke="#2563eb" stroke-width="1.75"
+                fill="none" stroke-linecap="round" stroke-linejoin="round"
+                opacity="0.85"/>
+          <rect x="106" y="194" width="88" height="6" rx="3"
+                fill="#94b4d8" opacity="0.4"/>
+          <rect x="202" y="194" width="14" height="6" rx="3"
+                fill="#2563eb" opacity="0.22"/>
+
+          <!-- Zeile 4 – noch leer -->
+          <rect x="86" y="212" width="13" height="13" rx="3"
+                fill="#f0f5fa"
+                stroke="#ccd7e5" stroke-width="1"/>
+          <rect x="106" y="215" width="64" height="6" rx="3"
+                fill="#d1dde8" opacity="0.55"/>
+
+          <!-- Zeile 5 – noch leer -->
+          <rect x="86" y="233" width="13" height="13" rx="3"
+                fill="#f0f5fa"
+                stroke="#ccd7e5" stroke-width="1"/>
+          <rect x="106" y="236" width="46" height="6" rx="3"
+                fill="#d1dde8" opacity="0.55"/>
+
+          <!-- Trennlinie 2 -->
+          <line x1="76" y1="258" x2="226" y2="258"
+                stroke="#e8eef6" stroke-width="1"/>
+
+          <!-- Export-Schaltfläche im Dokument -->
+          <rect x="86" y="268" width="86" height="24" rx="12"
+                fill="rgba(37,99,235,0.07)"
+                stroke="rgba(37,99,235,0.2)" stroke-width="1"/>
+          <!-- Pfeil-Icon im Button -->
+          <path d="M100 276 v8 m0 0 l-4-4 m4 4 l4-4"
+                stroke="#2563eb" stroke-width="1.5"
+                fill="none" stroke-linecap="round" stroke-linejoin="round"
+                opacity="0.7"
+                transform="rotate(180,100,280)"/>
+          <rect x="114" y="277" width="46" height="6" rx="3"
+                fill="#2563eb" opacity="0.33"/>
+
+          <!--
+            ================================================================
+            Rechte Karte: Statistik-Balkendiagramm
+            ================================================================
+          -->
+
+          <!-- Karten-Schatten -->
+          <rect x="274" y="108" width="158" height="168" rx="12"
+                fill="rgba(37,99,235,0.05)"/>
+
+          <!-- Karten-Fläche -->
+          <rect x="270" y="104" width="158" height="168" rx="12"
+                fill="#ffffff"
+                stroke="#dde5f0" stroke-width="1.5"/>
+
+          <!-- Karten-Titel -->
+          <rect x="284" y="118" width="66" height="7" rx="3.5"
+                fill="#2563eb" opacity="0.45"/>
+          <rect x="284" y="129" width="44" height="5" rx="2.5"
+                fill="#94b4d8" opacity="0.4"/>
+
+          <!-- Y-Achsen-Hilfslinien -->
+          <line x1="284" y1="198" x2="416" y2="198"
+                stroke="#f0f4f9" stroke-width="1"/>
+          <line x1="284" y1="180" x2="416" y2="180"
+                stroke="#f0f4f9" stroke-width="1"/>
+          <line x1="284" y1="162" x2="416" y2="162"
+                stroke="#f0f4f9" stroke-width="1"/>
+
+          <!-- X-Achse -->
+          <line x1="284" y1="214" x2="416" y2="214"
+                stroke="#dde5f0" stroke-width="1"/>
+
+          <!-- Balken 1 (niedrig) -->
+          <rect x="290" y="186" width="22" height="28" rx="4"
+                fill="#93c5fd" opacity="0.55"/>
+          <!-- Balken 2 (höchster) – Akzentblau -->
+          <rect x="318" y="155" width="22" height="59" rx="4"
+                fill="#2563eb" opacity="0.72"/>
+          <!-- Balken 3 (mittel) -->
+          <rect x="346" y="172" width="22" height="42" rx="4"
+                fill="#93c5fd" opacity="0.6"/>
+          <!-- Balken 4 (mittel-niedrig) -->
+          <rect x="374" y="180" width="22" height="34" rx="4"
+                fill="#93c5fd" opacity="0.5"/>
+
+          <!-- Trend-Linie -->
+          <polyline
+            points="301,183 329,151 357,168 385,175"
+            fill="none"
+            stroke="#2563eb"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.45"/>
+
+          <!-- Trend-Punkte -->
+          <circle cx="301" cy="183" r="3.5" fill="#2563eb" opacity="0.65"/>
+          <circle cx="329" cy="151" r="3.5" fill="#2563eb" opacity="0.65"/>
+          <circle cx="357" cy="168" r="3.5" fill="#2563eb" opacity="0.65"/>
+          <circle cx="385" cy="175" r="3.5" fill="#2563eb" opacity="0.65"/>
+
+          <!-- Tooltip über höchstem Balken -->
+          <rect x="315" y="138" width="40" height="15" rx="7"
+                fill="#1e293b" opacity="0.78"/>
+          <rect x="321" y="143" width="28" height="5" rx="2.5"
+                fill="#ffffff" opacity="0.75"/>
+          <!-- Tooltip-Pfeil -->
+          <polygon points="329,153 335,153 332,157"
+                   fill="#1e293b" opacity="0.78"/>
+
+          <!--
+            ================================================================
+            Untere Karte: Validierungs-Badge / Qualitätsprüfung
+            ================================================================
+          -->
+
+          <!-- Karten-Schatten -->
+          <rect x="272" y="292" width="158" height="58" rx="12"
+                fill="rgba(37,99,235,0.05)"/>
+
+          <!-- Karten-Fläche -->
+          <rect x="268" y="288" width="158" height="58" rx="12"
+                fill="#ffffff"
+                stroke="#dde5f0" stroke-width="1.5"/>
+
+          <!-- Validierungs-Kreis mit Checkmark -->
+          <circle cx="296" cy="317" r="14"
+                  fill="rgba(37,99,235,0.08)"/>
+          <circle cx="296" cy="317" r="10"
+                  fill="rgba(37,99,235,0.12)"/>
+          <path d="M290 317 l4 4.5 8-8"
+                stroke="#2563eb" stroke-width="2"
+                fill="none"
+                stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Text-Zeilen rechts vom Kreis -->
+          <rect x="318" y="310" width="90" height="7" rx="3.5"
+                fill="#2563eb" opacity="0.38"/>
+          <rect x="318" y="321" width="64" height="5.5" rx="2.75"
+                fill="#94b4d8" opacity="0.4"/>
+
+          <!--
+            ================================================================
+            Kleines Verbindungselement zwischen beiden Karten
+            ================================================================
+          -->
+          <path d="M238 196 Q256 196 270 196"
+                stroke="#ccd7e5"
+                stroke-width="1.5"
+                stroke-dasharray="4 3"
+                fill="none"
+                opacity="0.8"/>
+          <circle cx="254" cy="196" r="2.5"
+                  fill="#2563eb" opacity="0.2"/>
+
+          <!--
+            ================================================================
+            Kleines Export-Icon-Kästchen oben rechts (wie Screenshot-Komposition)
+            ================================================================
+          -->
+          <!-- Karten-Fläche -->
+          <rect x="334" y="54" width="80" height="46" rx="10"
+                fill="#ffffff"
+                stroke="#dde5f0" stroke-width="1.5"/>
+
+          <!-- Pfeil-nach-unten-Icon (Export) -->
+          <path d="M357 68 v12"
+                stroke="#2563eb" stroke-width="2"
+                stroke-linecap="round"/>
+          <path d="M352 76 l5 5 5-5"
+                stroke="#2563eb" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"
+                fill="none"/>
+          <line x1="350" y1="83" x2="364" y2="83"
+                stroke="#2563eb" stroke-width="1.5"
+                stroke-linecap="round" opacity="0.4"/>
+
+          <!-- Text-Zeilen rechts -->
+          <rect x="372" y="66" width="30" height="6" rx="3"
+                fill="#2563eb" opacity="0.35"/>
+          <rect x="372" y="76" width="22" height="5" rx="2.5"
+                fill="#94b4d8" opacity="0.35"/>
+
+        </svg>
+      </div>
+    </div><!-- /.kds-banner-illus-col -->
+
+  </div><!-- /.kds-banner-layout -->
+</div><!-- /.kds-banner-container -->
+</div><!-- /.kds-banner -->
