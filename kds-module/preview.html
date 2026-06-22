@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KDS Module – Vorschau aller Snippets</title>
+  <link rel="stylesheet" href="kds-module.css">
+  <style>
+    body { margin: 0; background: #1e293b; font-family: system-ui, sans-serif; }
+    .preview-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: #0f172a; padding: 0.75rem 1.5rem;
+      display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+    .preview-nav span {
+      color: #94a3b8; font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-right: 0.5rem;
+    }
+    .preview-nav a {
+      color: #5eead4; font-size: 0.75rem; text-decoration: none;
+      padding: 0.25rem 0.75rem; border-radius: 9999px;
+      border: 1px solid #334155;
+      transition: background 0.15s;
+    }
+    .preview-nav a:hover { background: #1e293b; }
+    .preview-section { padding: 2rem 0; }
+    .preview-label {
+      text-align: center; color: #64748b; font-size: 0.6875rem;
+      font-family: monospace; margin-bottom: 0.5rem; letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <nav class="preview-nav">
+    <span>KDS Module</span>
+    <a href="#hero">Hero</a>
+    <a href="#module">Module</a>
+    <a href="#preisstruktur">Preisstruktur</a>
+    <a href="#rabatt">Rabatt</a>
+    <a href="#care">Care</a>
+    <a href="#kds">Care+KDS</a>
+    <a href="#erweiterungen">Erweiterungen</a>
+  </nav>
+
+  <div id="hero" class="preview-section">
+    <p class="preview-label">modul-pricing-werkstattgespraeche.html</p>
+    <!-- Snippet: Pricing Werkstattgespräche -->
+    <section class="kds-module" aria-label="Präsentation: assisto Sucht – Pricing Werkstattgespräch">
+      <div class="kds-slide-outer">
+        <div class="kds-slide-aspect">
+          <div class="kds-slide-inner kds-slide-inner--hero">
+            <div class="kds-hero-glow-top" aria-hidden="true"></div>
+            <div class="kds-hero-glow-bottom" aria-hidden="true"></div>
+            <div class="kds-hero-layout">
+              <div class="kds-hero-left">
+                <div class="kds-logo">
+                  <div class="kds-logo-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+                  </div>
+                  <span class="kds-logo-text" style="color: #ffffff;">assisto</span>
+                </div>
+                <p class="kds-hero-eyebrow">Werkstattgespräch · Ambulante Suchtberatung · 2026</p>
+                <h1 class="kds-hero-h1">assisto Sucht –<br><span>faires Pricing für unterschiedliche<br>Beratungsstellen</span></h1>
+                <p class="kds-hero-intro">Einstieg über assisto Care, Erweiterung um KDS, Connect und KI nach Bedarf.</p>
+                <div class="kds-hero-box"><p>Wir möchten ein Preismodell vorstellen, das kleine Beratungsstellen, Teilzeitstrukturen und größere Träger fair berücksichtigt.</p></div>
+              </div>
+              <div class="kds-hero-right">
+                <div class="kds-hero-stat"><div class="kds-hero-stat-label">Sockelpreis</div><div class="kds-hero-stat-value">49 € <span>/ Monat</span></div><div class="kds-hero-stat-sub">netto, Branchenlösung Sucht</div></div>
+                <div class="kds-hero-stat"><div class="kds-hero-stat-label">Care Sucht</div><div class="kds-hero-stat-value">4,50 € <span>/ Seat</span></div><div class="kds-hero-stat-sub">netto / Monat</div></div>
+                <div class="kds-hero-stat"><div class="kds-hero-stat-label">KDS Sucht</div><div class="kds-hero-stat-value">3,50 € <span>/ Seat</span></div><div class="kds-hero-stat-sub">netto / Monat</div></div>
+                <div class="kds-hero-stat"><div class="kds-hero-stat-label">Mindestpreis Care + KDS</div><div class="kds-hero-stat-value">149 € <span>/ Monat</span></div><div class="kds-hero-stat-sub">netto, für kleine Einrichtungen</div></div>
+              </div>
+            </div>
+            <footer class="kds-slide-footer">
+              <div class="kds-logo"><div class="kds-logo-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></div><span class="kds-logo-text">assisto</span></div>
+              <span class="kds-slide-counter">1 / 8</span>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="module" class="preview-section">
+    <p class="preview-label">modul-module-uebersicht.html</p>
+    <iframe src="modul-module-uebersicht.html" style="width:100%; border:none; height:700px;"></iframe>
+  </div>
+
+  <div id="preisstruktur" class="preview-section">
+    <p class="preview-label">modul-preisstruktur.html</p>
+    <iframe src="modul-preisstruktur.html" style="width:100%; border:none; height:700px;"></iframe>
+  </div>
+
+  <div id="rabatt" class="preview-section">
+    <p class="preview-label">modul-rabattstaffelung.html</p>
+    <iframe src="modul-rabattstaffelung.html" style="width:100%; border:none; height:700px;"></iframe>
+  </div>
+
+  <div id="care" class="preview-section">
+    <p class="preview-label">modul-angebot-care.html</p>
+    <iframe src="modul-angebot-care.html" style="width:100%; border:none; height:700px;"></iframe>
+  </div>
+
+  <div id="kds" class="preview-section">
+    <p class="preview-label">modul-angebote-kds.html</p>
+    <iframe src="modul-angebote-kds.html" style="width:100%; border:none; height:700px;"></iframe>
+  </div>
+
+  <div id="erweiterungen" class="preview-section">
+    <p class="preview-label">modul-erweiterungen.html</p>
+    <iframe src="modul-erweiterungen.html" style="width:100%; border:none; height:700px;"></iframe>
+  </div>
+
+</body>
+</html>

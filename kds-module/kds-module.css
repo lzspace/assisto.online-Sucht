@@ -1,0 +1,993 @@
+/* ============================================================
+   KDS Module – zentrale Stylesheet-Datei
+   Einbindung in TYPO3 z. B. via TypoScript:
+     page.includeCSS.kdsModule = EXT:sitepackage/Resources/Public/Css/kds-module.css
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap");
+
+/* --- Design Tokens --- */
+:root {
+  --kds-color-teal:          #0d9488;   /* assisto Care / primäre Akzentfarbe */
+  --kds-color-teal-light:    #f0fdf9;   /* Teal-Hintergrund hell */
+  --kds-color-teal-border:   rgba(13, 148, 136, 0.145);
+  --kds-color-teal-bar:      rgba(13, 148, 136, 0.157);
+  --kds-color-teal-bar-brd:  rgba(13, 148, 136, 0.19);
+  --kds-color-mint:          #ccfbf1;   /* Icon-Hintergrund Logo */
+
+  --kds-color-indigo:        #4f46e5;   /* Mittel / Highlight */
+  --kds-color-indigo-light:  #eef2ff;
+  --kds-color-indigo-border: rgba(79, 70, 229, 0.133);
+  --kds-color-indigo-bar:    rgba(79, 70, 229, 0.157);
+  --kds-color-indigo-bar-brd:rgba(79, 70, 229, 0.19);
+
+  --kds-color-violet:        #7c3aed;   /* Groß / Erweiterungen Connect */
+  --kds-color-violet-light:  #f5f3ff;
+  --kds-color-violet-border: rgba(124, 58, 237, 0.133);
+  --kds-color-violet-bar:    rgba(124, 58, 237, 0.157);
+  --kds-color-violet-bar-brd:rgba(124, 58, 237, 0.19);
+
+  --kds-color-emerald:       #059669;   /* Intelligence */
+  --kds-color-emerald-light: #ecfdf5;
+
+  --kds-color-sky:           #0284c7;   /* 301/ARS – noch in Kalkulation */
+  --kds-color-sky-light:     #f0f9ff;
+  --kds-color-sky-muted:     rgba(2, 132, 199, 0.5);
+
+  --kds-color-amber:         #d97706;
+  --kds-color-amber-light:   #fffbeb;
+  --kds-color-amber-border:  rgba(217, 119, 6, 0.19);
+  --kds-color-amber-bg-tag:  rgba(217, 119, 6, 0.094);
+  --kds-color-amber-text:    #92400e;
+
+  --kds-color-text-dark:     #0f172a;
+  --kds-color-text-muted:    #475569;
+  --kds-color-text-subtle:   #94a3b8;
+  --kds-color-border-light:  #e2e8f0;
+  --kds-color-bg-slide:      #f8fafc;
+  --kds-color-bg-outer:      #eef2f7;
+  --kds-color-bg-code:       #f1f5f9;
+
+  --kds-gradient-bar:        linear-gradient(90deg, #0d9488 0%, #4f46e5 100%);
+  --kds-gradient-hero:       linear-gradient(145deg, #0f4c75 0%, #0d3b5e 50%, #0d9488 100%);
+  --kds-gradient-formula:    linear-gradient(140deg, #0f4c75, #0d9488);
+
+  --kds-font-heading:        "Plus Jakarta Sans", sans-serif;
+  --kds-font-body:           "Inter", sans-serif;
+
+  --kds-radius-sm:           0.5rem;    /* 8px */
+  --kds-radius-md:           0.75rem;   /* 12px */
+  --kds-radius-lg:           1rem;      /* 16px */
+  --kds-radius-xl:           1.25rem;   /* 20px */
+  --kds-radius-2xl:          1.5rem;    /* 24px */
+  --kds-radius-full:         9999px;
+
+  --kds-shadow-card:         0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+  --kds-shadow-highlight:    rgba(79, 70, 229, 0.125) 0px 4px 20px;
+}
+
+/* --- Reset & Base --- */
+.kds-module *,
+.kds-module *::before,
+.kds-module *::after {
+  box-sizing: border-box;
+  font-synthesis: none;
+}
+
+.kds-module {
+  font-family: var(--kds-font-body);
+  color: var(--kds-color-text-dark);
+  background: var(--kds-color-bg-outer);
+  padding: 2rem 1.5rem;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* --- Slide-Wrapper (16:9-ähnliches Präsentationslayout) --- */
+.kds-slide-outer {
+  width: 100%;
+  max-width: 64rem; /* 1024px = max-w-5xl */
+  margin: 0 auto;
+}
+
+.kds-slide-aspect {
+  position: relative;
+  width: 100%;
+  border-radius: var(--kds-radius-2xl);
+  box-shadow: var(--kds-shadow-card);
+  overflow: hidden;
+  /* 16:9-Verhältnis */
+  padding-bottom: 56.25%;
+}
+
+.kds-slide-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--kds-font-body);
+  background: #ffffff;
+  color: var(--kds-color-text-dark);
+}
+
+/* Farbbalken oben */
+.kds-top-bar {
+  height: 3px;
+  background: var(--kds-gradient-bar);
+  flex-shrink: 0;
+}
+
+/* Slide-Kopf */
+.kds-slide-head {
+  padding: 1.5rem 2.5rem 0.5rem;
+  flex-shrink: 0;
+}
+
+.kds-slide-head h2 {
+  font-family: var(--kds-font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--kds-color-text-dark);
+  margin: 0 0 0.25rem;
+}
+
+.kds-slide-head p {
+  font-size: 0.875rem;
+  color: var(--kds-color-text-muted);
+  margin: 0;
+}
+
+/* Slide-Body (flex row – Karten) */
+.kds-slide-body {
+  flex: 1;
+  padding: 0 2.5rem 3rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* --- Footer-Leiste --- */
+.kds-slide-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.625rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--kds-color-border-light);
+  background: rgba(248, 250, 252, 0.9);
+  backdrop-filter: blur(4px);
+  flex-shrink: 0;
+}
+
+.kds-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kds-logo-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--kds-radius-sm);
+  background: var(--kds-color-mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kds-logo-icon svg {
+  color: var(--kds-color-teal);
+}
+
+.kds-logo-text {
+  font-family: var(--kds-font-heading);
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: -0.02em;
+  color: var(--kds-color-teal);
+}
+
+.kds-slide-counter {
+  font-family: var(--kds-font-body);
+  font-size: 0.75rem;
+  color: var(--kds-color-text-subtle);
+}
+
+/* --- Pricing Cards (3-spaltig) --- */
+.kds-pricing-card {
+  flex: 1;
+  border-radius: var(--kds-radius-2xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--kds-color-teal-border);
+}
+
+.kds-pricing-card--highlight {
+  border-color: rgba(79, 70, 229, 0.376);
+  box-shadow: var(--kds-shadow-highlight);
+  transform: scale(1.02);
+}
+
+.kds-pricing-card--violet {
+  border-color: var(--kds-color-violet-border);
+}
+
+.kds-card-header {
+  padding: 1rem 1.25rem;
+}
+
+.kds-card-header--teal   { background: rgba(13, 148, 136, 0.07); }
+.kds-card-header--indigo { background: var(--kds-color-indigo); }
+.kds-card-header--violet { background: rgba(124, 58, 237, 0.07); }
+
+.kds-card-label {
+  font-family: var(--kds-font-heading);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+}
+
+.kds-card-label--teal   { color: var(--kds-color-teal); }
+.kds-card-label--white  { color: rgba(255, 255, 255, 0.7); }
+.kds-card-label--violet { color: var(--kds-color-violet); }
+
+.kds-card-seats {
+  font-family: var(--kds-font-heading);
+  font-size: 1.875rem;
+  font-weight: 900;
+}
+
+.kds-card-seats--teal   { color: var(--kds-color-teal); }
+.kds-card-seats--white  { color: #ffffff; }
+.kds-card-seats--violet { color: var(--kds-color-violet); }
+
+.kds-card-seats span {
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.kds-card-body {
+  padding: 1rem 1.25rem;
+  flex: 1;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kds-calc-label {
+  font-size: 0.6875rem;
+  color: var(--kds-color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.kds-calc-formula {
+  font-family: monospace;
+  font-size: 0.6875rem;
+  background: var(--kds-color-bg-code);
+  color: var(--kds-color-text-dark);
+  border-radius: var(--kds-radius-md);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.kds-card-price {
+  font-family: var(--kds-font-heading);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.kds-card-price--teal   { color: var(--kds-color-teal); }
+.kds-card-price--indigo { color: var(--kds-color-indigo); }
+.kds-card-price--violet { color: var(--kds-color-violet); }
+
+.kds-card-unit {
+  font-size: 0.6875rem;
+  color: var(--kds-color-text-muted);
+}
+
+.kds-card-hint {
+  margin-top: 0.5rem;
+  border-radius: var(--kds-radius-md);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.6875rem;
+  background: var(--kds-color-amber-light);
+  color: var(--kds-color-amber-text);
+}
+
+/* --- Hero-Slide (Pricing_Werkstattgespräche) --- */
+.kds-slide-inner--hero {
+  background: var(--kds-gradient-hero);
+  color: #ffffff;
+}
+
+.kds-hero-glow-top {
+  position: absolute;
+  top: -5rem;
+  right: -5rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: rgba(13, 148, 136, 0.2);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.kds-hero-glow-bottom {
+  position: absolute;
+  bottom: -4rem;
+  left: -4rem;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 50%;
+  background: rgba(79, 70, 229, 0.15);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.kds-hero-layout {
+  display: flex;
+  height: 100%;
+  padding-bottom: 2.75rem;
+}
+
+.kds-hero-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 3rem;
+}
+
+.kds-hero-eyebrow {
+  font-family: var(--kds-font-heading);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(204, 251, 241, 0.7);
+  margin-bottom: 0.5rem;
+}
+
+.kds-hero-h1 {
+  font-family: var(--kds-font-heading);
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 1.12;
+  color: #ffffff;
+  margin: 0 0 1rem;
+}
+
+.kds-hero-h1 span {
+  color: #5eead4;
+}
+
+.kds-hero-intro {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(204, 251, 241, 0.8);
+  max-width: 24rem;
+  margin-bottom: 1.5rem;
+}
+
+.kds-hero-box {
+  border-radius: var(--kds-radius-2xl);
+  padding: 1.25rem;
+  max-width: 24rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kds-hero-box p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(204, 251, 241, 0.85);
+  margin: 0;
+}
+
+.kds-hero-right {
+  width: 16rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 2rem 2rem 0;
+  gap: 0.75rem;
+}
+
+.kds-hero-stat {
+  border-radius: var(--kds-radius-xl);
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.kds-hero-stat-label {
+  font-size: 0.6875rem;
+  color: rgba(204, 251, 241, 0.65);
+  margin-bottom: 0.25rem;
+}
+
+.kds-hero-stat-value {
+  font-family: var(--kds-font-heading);
+  font-size: 1.375rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.kds-hero-stat-value span {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.kds-hero-stat-sub {
+  font-size: 0.625rem;
+  color: rgba(204, 251, 241, 0.55);
+  margin-top: 0.125rem;
+}
+
+/* --- Modul-Karten (Sucht Module) --- */
+.kds-module-card {
+  flex: 1;
+  border-radius: var(--kds-radius-2xl);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+}
+
+.kds-module-card--teal    { background: var(--kds-color-teal-light);   border-color: rgba(13, 148, 136, 0.133); }
+.kds-module-card--indigo  { background: var(--kds-color-indigo-light);  border-color: var(--kds-color-indigo-border); }
+.kds-module-card--violet  { background: var(--kds-color-violet-light);  border-color: var(--kds-color-violet-border); }
+.kds-module-card--emerald { background: var(--kds-color-emerald-light); border-color: rgba(5, 150, 105, 0.133); }
+.kds-module-card--sky     { background: var(--kds-color-sky-light);     border-color: rgba(2, 132, 199, 0.19); opacity: 0.85; }
+
+.kds-module-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.75rem;
+}
+
+.kds-icon-badge {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--kds-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.kds-icon-badge--teal    { background: var(--kds-color-teal); }
+.kds-icon-badge--indigo  { background: var(--kds-color-indigo); }
+.kds-icon-badge--violet  { background: var(--kds-color-violet); }
+.kds-icon-badge--emerald { background: var(--kds-color-emerald); }
+.kds-icon-badge--sky     { background: var(--kds-color-sky-muted); }
+
+.kds-module-card-title {
+  font-family: var(--kds-font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--kds-color-text-dark);
+  line-height: 1.3;
+}
+
+.kds-module-card--sky .kds-module-card-title {
+  color: var(--kds-color-text-muted);
+}
+
+.kds-tag-coming {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--kds-radius-full);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: var(--kds-color-amber-bg-tag);
+  color: var(--kds-color-amber);
+}
+
+/* Feature-Listen */
+.kds-feature-list {
+  list-style: none;
+  margin: 0.625rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+}
+
+.kds-feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--kds-color-text-muted);
+}
+
+.kds-feature-list li svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* --- Preisstruktur-Modul --- */
+.kds-price-row {
+  border-radius: var(--kds-radius-2xl);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid transparent;
+}
+
+.kds-price-row--teal   { background: var(--kds-color-teal-light);   border-color: rgba(13, 148, 136, 0.133); }
+.kds-price-row--indigo { background: var(--kds-color-indigo-light);  border-color: var(--kds-color-indigo-border); }
+.kds-price-row--violet { background: var(--kds-color-violet-light);  border-color: var(--kds-color-violet-border); }
+.kds-price-row--amber  { background: var(--kds-color-amber-light);   border-color: var(--kds-color-amber-border); }
+
+.kds-price-row-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--kds-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.kds-price-row-icon--teal   { background: var(--kds-color-teal); }
+.kds-price-row-icon--indigo { background: var(--kds-color-indigo); }
+.kds-price-row-icon--violet { background: var(--kds-color-violet); }
+.kds-price-row-icon--amber  { color: var(--kds-color-amber); }
+
+.kds-price-row-label {
+  flex: 1;
+}
+
+.kds-price-row-label strong {
+  display: block;
+  font-family: var(--kds-font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--kds-color-text-dark);
+}
+
+.kds-price-row-label span {
+  font-size: 0.6875rem;
+  color: var(--kds-color-text-muted);
+}
+
+.kds-price-row-amount {
+  font-family: var(--kds-font-heading);
+  font-size: 1.5rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.kds-price-row-amount--teal   { color: var(--kds-color-teal); }
+.kds-price-row-amount--indigo { color: var(--kds-color-indigo); }
+.kds-price-row-amount--violet { color: var(--kds-color-violet); }
+
+.kds-hint-box {
+  border-radius: var(--kds-radius-xl);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--kds-color-amber-text);
+  background: var(--kds-color-amber-light);
+  border: 1px solid var(--kds-color-amber-border);
+}
+
+.kds-hint-box svg {
+  flex-shrink: 0;
+  color: var(--kds-color-amber);
+}
+
+/* Formelbox */
+.kds-formula-panel {
+  width: 16rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.kds-formula-label {
+  font-family: var(--kds-font-heading);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--kds-color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.kds-formula-box {
+  border-radius: var(--kds-radius-2xl);
+  padding: 1.25rem;
+  background: var(--kds-gradient-formula);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.kds-formula-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.kds-formula-value {
+  font-family: var(--kds-font-heading);
+  font-size: 1.125rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.kds-formula-op {
+  font-family: var(--kds-font-heading);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.kds-formula-sub {
+  font-size: 0.6875rem;
+  color: rgba(204, 251, 241, 0.65);
+  margin-top: 0.125rem;
+}
+
+.kds-info-box {
+  border-radius: var(--kds-radius-xl);
+  padding: 0.75rem 1rem;
+  background: var(--kds-color-teal-light);
+  border: 1px solid rgba(13, 148, 136, 0.133);
+}
+
+.kds-info-box p {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--kds-color-text-muted);
+  margin: 0;
+}
+
+/* --- Rabattstaffel --- */
+.kds-rabatt-layout {
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.kds-rabatt-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.kds-rabatt-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.kds-rabatt-label {
+  width: 7rem;
+  flex-shrink: 0;
+  font-family: var(--kds-font-heading);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--kds-color-text-dark);
+}
+
+.kds-rabatt-track {
+  flex: 1;
+  height: 2rem;
+  border-radius: var(--kds-radius-xl);
+  background: var(--kds-color-bg-code);
+  position: relative;
+  overflow: hidden;
+}
+
+.kds-rabatt-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-radius: var(--kds-radius-xl);
+}
+
+.kds-rabatt-fill--teal   { background: var(--kds-color-teal-bar);   border: 1px solid var(--kds-color-teal-bar-brd); }
+.kds-rabatt-fill--indigo { background: var(--kds-color-indigo-bar);  border: 1px solid var(--kds-color-indigo-bar-brd); }
+.kds-rabatt-fill--violet { background: var(--kds-color-violet-bar);  border: 1px solid var(--kds-color-violet-bar-brd); }
+
+.kds-rabatt-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.kds-rabatt-text--teal   { color: var(--kds-color-teal); }
+.kds-rabatt-text--indigo { color: var(--kds-color-indigo); }
+.kds-rabatt-text--violet { color: var(--kds-color-violet); }
+.kds-rabatt-text--muted  { color: var(--kds-color-text-muted); }
+
+.kds-rabatt-table-panel {
+  width: 18rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kds-rabatt-table-label {
+  font-family: var(--kds-font-heading);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--kds-color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.kds-table {
+  border-radius: var(--kds-radius-2xl);
+  overflow: hidden;
+  border: 1px solid rgba(13, 148, 136, 0.133);
+  width: 100%;
+}
+
+.kds-table thead tr {
+  background: var(--kds-color-teal);
+}
+
+.kds-table thead th {
+  padding: 0.5rem 1rem;
+  font-family: var(--kds-font-heading);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+}
+
+.kds-table tbody tr {
+  border-bottom: 1px solid rgba(13, 148, 136, 0.082);
+}
+
+.kds-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.kds-table tbody tr:nth-child(odd)  { background: #ffffff; }
+.kds-table tbody tr:nth-child(even) { background: var(--kds-color-teal-light); }
+
+.kds-table td {
+  padding: 0.625rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.kds-table td:first-child {
+  font-family: var(--kds-font-heading);
+  font-weight: 700;
+  color: var(--kds-color-text-dark);
+}
+
+.kds-table td:nth-child(2) {
+  font-family: var(--kds-font-heading);
+  font-weight: 900;
+  color: var(--kds-color-teal);
+}
+
+.kds-table td:nth-child(3) {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--kds-color-indigo);
+}
+
+.kds-table td.kds-td-dash {
+  color: var(--kds-color-text-muted);
+}
+
+.kds-table-note {
+  font-size: 0.6875rem;
+  color: var(--kds-color-text-subtle);
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+/* --- Erweiterungs-Karten (größer, 3-spaltig) --- */
+.kds-ext-card {
+  flex: 1;
+  border-radius: var(--kds-radius-2xl);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+
+.kds-ext-card--violet  { border-color: rgba(124, 58, 237, 0.145); }
+.kds-ext-card--emerald { border-color: rgba(5, 150, 105, 0.145); }
+.kds-ext-card--sky     { border-color: rgba(2, 132, 199, 0.145); opacity: 0.85; }
+
+.kds-ext-header {
+  padding: 1.25rem;
+}
+
+.kds-ext-header--violet  { background: var(--kds-color-violet-light); }
+.kds-ext-header--emerald { background: var(--kds-color-emerald-light); }
+.kds-ext-header--sky     { background: var(--kds-color-sky-light); }
+
+.kds-ext-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.kds-ext-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--kds-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.kds-ext-icon--violet  { background: var(--kds-color-violet); }
+.kds-ext-icon--emerald { background: var(--kds-color-emerald); }
+.kds-ext-icon--sky     { background: var(--kds-color-sky-muted); }
+
+.kds-ext-name {
+  font-family: var(--kds-font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--kds-color-text-dark);
+}
+
+.kds-ext-price {
+  font-family: var(--kds-font-heading);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.kds-ext-price--violet  { color: var(--kds-color-violet); }
+.kds-ext-price--emerald { color: var(--kds-color-emerald); }
+
+.kds-ext-price-unit {
+  font-size: 0.6875rem;
+  color: var(--kds-color-text-muted);
+  margin-top: 0.125rem;
+}
+
+.kds-ext-body {
+  padding: 1rem 1.25rem;
+  flex: 1;
+  background: #ffffff;
+}
+
+/* ============================================================
+   Responsive – Mobile ≤ 600px
+   ============================================================ */
+@media (max-width: 600px) {
+  .kds-module {
+    padding: 1rem;
+  }
+
+  /* Aufheben des Seitenverhältnisses auf Mobil */
+  .kds-slide-aspect {
+    padding-bottom: 0;
+    height: auto;
+  }
+
+  .kds-slide-inner {
+    position: static;
+  }
+
+  .kds-slide-head {
+    padding: 1rem 1rem 0.5rem;
+  }
+
+  .kds-slide-head h2 {
+    font-size: 1.125rem;
+  }
+
+  .kds-slide-body {
+    flex-direction: column;
+    padding: 0 1rem 4rem;
+    gap: 0.75rem;
+    overflow: visible;
+  }
+
+  .kds-pricing-card--highlight {
+    transform: none;
+  }
+
+  .kds-hero-layout {
+    flex-direction: column;
+    padding-bottom: 3rem;
+  }
+
+  .kds-hero-left {
+    padding: 1.25rem 1rem 0.5rem;
+  }
+
+  .kds-hero-h1 {
+    font-size: 1.375rem;
+  }
+
+  .kds-hero-right {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .kds-hero-stat {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 120px;
+  }
+
+  .kds-rabatt-layout {
+    flex-direction: column;
+  }
+
+  .kds-rabatt-table-panel {
+    width: 100%;
+  }
+
+  .kds-formula-panel {
+    width: 100%;
+  }
+
+  .kds-formula-box {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .kds-slide-footer {
+    position: static;
+    margin-top: 0.5rem;
+  }
+
+  .kds-table thead th,
+  .kds-table td {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .kds-rabatt-label {
+    width: 5.5rem;
+    font-size: 0.625rem;
+  }
+}

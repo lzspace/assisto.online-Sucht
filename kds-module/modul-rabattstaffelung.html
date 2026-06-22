@@ -1,0 +1,129 @@
+<!-- TYPO3-Snippet: Rabattstaffelung (4/8) -->
+<!-- Quelle: Rabattstaffelung.html -->
+<link rel="stylesheet" href="kds-module.css">
+
+<section class="kds-module" aria-label="Rabattstaffelung nach Seat-Anzahl">
+  <div class="kds-slide-outer">
+    <div class="kds-slide-aspect">
+      <div class="kds-slide-inner">
+
+        <div class="kds-top-bar" aria-hidden="true"></div>
+
+        <header class="kds-slide-head">
+          <h2>Je größer die Einrichtung, desto günstiger der Seatpreis</h2>
+          <p>Der Rabatt gilt auf die Care- und KDS-Seatpreise — keine harten Preissprünge.</p>
+        </header>
+
+        <div class="kds-slide-body">
+          <div class="kds-rabatt-layout">
+
+            <!-- Balken-Visualisierung -->
+            <div class="kds-rabatt-bars" aria-label="Rabattstaffel visualisiert als Balkendiagramm">
+
+              <div class="kds-rabatt-row">
+                <div class="kds-rabatt-label">1–5 Seats</div>
+                <div class="kds-rabatt-track" role="meter" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="0 % Rabatt">
+                  <div class="kds-rabatt-text kds-rabatt-text--muted">0 %</div>
+                </div>
+              </div>
+
+              <div class="kds-rabatt-row">
+                <div class="kds-rabatt-label">6–15 Seats</div>
+                <div class="kds-rabatt-track" role="meter" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100" aria-label="5 % Rabatt">
+                  <div class="kds-rabatt-fill kds-rabatt-fill--teal" style="width: 20%;"></div>
+                  <div class="kds-rabatt-text kds-rabatt-text--teal">5 % Rabatt</div>
+                </div>
+              </div>
+
+              <div class="kds-rabatt-row">
+                <div class="kds-rabatt-label">16–30 Seats</div>
+                <div class="kds-rabatt-track" role="meter" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100" aria-label="10 % Rabatt">
+                  <div class="kds-rabatt-fill kds-rabatt-fill--teal" style="width: 40%;"></div>
+                  <div class="kds-rabatt-text kds-rabatt-text--teal">10 % Rabatt</div>
+                </div>
+              </div>
+
+              <div class="kds-rabatt-row">
+                <div class="kds-rabatt-label">31–65 Seats</div>
+                <div class="kds-rabatt-track" role="meter" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" aria-label="15 % Rabatt">
+                  <div class="kds-rabatt-fill kds-rabatt-fill--indigo" style="width: 60%;"></div>
+                  <div class="kds-rabatt-text kds-rabatt-text--indigo">15 % Rabatt</div>
+                </div>
+              </div>
+
+              <div class="kds-rabatt-row">
+                <div class="kds-rabatt-label">66–120 Seats</div>
+                <div class="kds-rabatt-track" role="meter" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-label="20 % Rabatt">
+                  <div class="kds-rabatt-fill kds-rabatt-fill--indigo" style="width: 80%;"></div>
+                  <div class="kds-rabatt-text kds-rabatt-text--indigo">20 % Rabatt</div>
+                </div>
+              </div>
+
+              <div class="kds-rabatt-row">
+                <div class="kds-rabatt-label">ab 121 Seats</div>
+                <div class="kds-rabatt-track" role="meter" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Individueller Rabatt">
+                  <div class="kds-rabatt-fill kds-rabatt-fill--violet" style="width: 100%;"></div>
+                  <div class="kds-rabatt-text kds-rabatt-text--violet">Individuell</div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Effektivpreistabelle -->
+            <div class="kds-rabatt-table-panel">
+              <p class="kds-rabatt-table-label">Effektivpreis Care Sucht je Seat</p>
+              <table class="kds-table" aria-label="Effektivpreise Care Sucht je Seat-Anzahl">
+                <thead>
+                  <tr>
+                    <th scope="col">Seats</th>
+                    <th scope="col">Eff. Preis</th>
+                    <th scope="col">Rabatt</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>5</td>
+                    <td>4,50 €</td>
+                    <td class="kds-td-dash">—</td>
+                  </tr>
+                  <tr>
+                    <td>10</td>
+                    <td>4,28 €</td>
+                    <td>5 %</td>
+                  </tr>
+                  <tr>
+                    <td>20</td>
+                    <td>4,05 €</td>
+                    <td>10 %</td>
+                  </tr>
+                  <tr>
+                    <td>50</td>
+                    <td>3,83 €</td>
+                    <td>15 %</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="kds-table-note">Beispielwerte gerundet. Endpreise auf Anfrage.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="kds-slide-footer">
+          <div class="kds-logo">
+            <div class="kds-logo-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                <path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>
+              </svg>
+            </div>
+            <span class="kds-logo-text">assisto</span>
+          </div>
+          <span class="kds-slide-counter">4 / 8</span>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>

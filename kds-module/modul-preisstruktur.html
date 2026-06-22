@@ -1,0 +1,133 @@
+<!-- TYPO3-Snippet: Sucht Preisstruktur – Grundlogik (3/8) -->
+<!-- Quelle: Sucht Preisstruktur.html -->
+<link rel="stylesheet" href="kds-module.css">
+
+<section class="kds-module" aria-label="Preisstruktur: Einfacher Einstieg, faire Staffelung">
+  <div class="kds-slide-outer">
+    <div class="kds-slide-aspect">
+      <div class="kds-slide-inner">
+
+        <div class="kds-top-bar" aria-hidden="true"></div>
+
+        <header class="kds-slide-head">
+          <h2>Einfacher Einstieg, faire Staffelung</h2>
+          <p>Ein Sockelpreis, transparente Seatpreise, automatische Mengenrabatte.</p>
+        </header>
+
+        <div class="kds-slide-body">
+
+          <!-- Linke Spalte: Preiszeilen -->
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem;">
+
+            <div class="kds-price-row kds-price-row--teal">
+              <div class="kds-price-row-icon kds-price-row-icon--teal" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                  <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
+                  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+                  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>
+                  <path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>
+                </svg>
+              </div>
+              <div class="kds-price-row-label">
+                <strong>Sockelpreis Branchenlösung Sucht</strong>
+                <span>netto / Monat</span>
+              </div>
+              <div class="kds-price-row-amount kds-price-row-amount--teal">49 €</div>
+            </div>
+
+            <div class="kds-price-row kds-price-row--indigo">
+              <div class="kds-price-row-icon kds-price-row-icon--indigo" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                  <path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+                </svg>
+              </div>
+              <div class="kds-price-row-label">
+                <strong>assisto Care Sucht</strong>
+                <span>je aktivem Seat / Monat</span>
+              </div>
+              <div class="kds-price-row-amount kds-price-row-amount--indigo">4,50 €</div>
+            </div>
+
+            <div class="kds-price-row kds-price-row--violet">
+              <div class="kds-price-row-icon kds-price-row-icon--violet" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                  <path d="M3 5V19A9 3 0 0 0 21 19V5"/>
+                  <path d="M3 12A9 3 0 0 0 21 12"/>
+                </svg>
+              </div>
+              <div class="kds-price-row-label">
+                <strong>assisto KDS Sucht</strong>
+                <span>je aktivem Seat / Monat</span>
+              </div>
+              <div class="kds-price-row-amount" style="color: var(--kds-color-violet); font-family: var(--kds-font-heading); font-size: 1.5rem; font-weight: 900; flex-shrink: 0;">3,50 €</div>
+            </div>
+
+            <div class="kds-hint-box" role="note">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+              </svg>
+              <div><strong>Mindestpreis Care + KDS:</strong> 149 € netto / Monat — gilt für kleine Einrichtungen mit wenigen Seats.</div>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: Berechnungsformel -->
+          <div class="kds-formula-panel">
+            <p class="kds-formula-label">Berechnungsformel</p>
+
+            <div class="kds-formula-box" aria-label="Formel: 49 € Sockelpreis plus Seats mal Modulpreis minus Mengenrabatt">
+              <div class="kds-formula-item">
+                <span class="kds-formula-value">49 €</span>
+                <span class="kds-formula-sub">Sockelpreis</span>
+              </div>
+              <div class="kds-formula-item">
+                <span class="kds-formula-op">+</span>
+              </div>
+              <div class="kds-formula-item">
+                <span class="kds-formula-value">Seats × Modulpreis</span>
+                <span class="kds-formula-sub">aktive Nutzer:innen</span>
+              </div>
+              <div class="kds-formula-item">
+                <span class="kds-formula-op">–</span>
+              </div>
+              <div class="kds-formula-item">
+                <span class="kds-formula-value">Mengenrabatt</span>
+                <span class="kds-formula-sub">ab 6 Seats</span>
+              </div>
+            </div>
+
+            <div class="kds-info-box">
+              <p>Größere Einrichtungen erhalten automatisch Mengenrabatte auf die Care- und KDS-Seatpreise.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <footer class="kds-slide-footer">
+          <div class="kds-logo">
+            <div class="kds-logo-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true" focusable="false">
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                <path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>
+              </svg>
+            </div>
+            <span class="kds-logo-text">assisto</span>
+          </div>
+          <span class="kds-slide-counter">3 / 8</span>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
