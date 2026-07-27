@@ -1,0 +1,486 @@
+<div class="kds-sh">
+<style>
+/* ============================================================
+   assisto – Infobanner: Ambulante Suchtberatung
+   Eigenständiges TYPO3-HTML-Content-Element (kein ext. CSS/JS)
+   Scoped unter .kds-sh – alle Selektoren darunter verschachtelt
+
+   Farbwerte aus Screenshot + React-Quellcode (SuchtberatungPage.tsx) abgeleitet:
+   Banner-BG:           #0c3c33  – sehr dunkles Wald-Teal (hsl≈166°,66%,14%)
+   Headline-Teal:       #2ee8ac  – leuchtend helles Teal für "Suchtberatung 2.0"
+   Eyebrow/muted:       rgba(255,255,255,0.50)
+   Subtitle:            rgba(255,255,255,0.82)
+   Panel-BG:            rgba(255,255,255,0.07)
+   Button-BG aktiv:     rgba(255,255,255,0.13)
+   Button-BG gedimmt:   rgba(255,255,255,0.07)
+   KDS-Badge-Grün:      #22c55e
+   DSGVO-Badge-Blau:    #3b82f6
+   Pill-Border:         rgba(255,255,255,0.22)
+   Fonts (mit Fallback): "Plus Jakarta Sans" / "Inter"
+   ============================================================ */
+
+.kds-sh *,
+.kds-sh *::before,
+.kds-sh *::after {
+  box-sizing: border-box;
+}
+
+.kds-sh {
+  /* Design Tokens */
+  --kds-sh-bg:            #0c3c33;
+  --kds-sh-teal-bright:   #2ee8ac;
+  --kds-sh-white:         #ffffff;
+  --kds-sh-muted:         rgba(255,255,255,0.50);
+  --kds-sh-subtitle:      rgba(255,255,255,0.82);
+  --kds-sh-panel-bg:      rgba(255,255,255,0.07);
+  --kds-sh-panel-border:  rgba(255,255,255,0.12);
+  --kds-sh-btn-active:    rgba(255,255,255,0.13);
+  --kds-sh-btn-dim:       rgba(255,255,255,0.07);
+  --kds-sh-btn-border:    rgba(255,255,255,0.14);
+  --kds-sh-pill-border:   rgba(255,255,255,0.22);
+  --kds-sh-pill-bg:       rgba(255,255,255,0.07);
+  --kds-sh-green:         #22c55e;
+  --kds-sh-blue:          #3b82f6;
+  --kds-sh-font-head:     "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif;
+  --kds-sh-font-body:     "Inter", -apple-system, "Segoe UI", sans-serif;
+  --kds-sh-font-mono:     "JetBrains Mono", "Fira Mono", monospace;
+
+  background: var(--kds-sh-bg);
+  font-family: var(--kds-sh-font-body);
+  color: var(--kds-sh-white);
+  padding: 3.5rem 1.5rem 4rem;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Dezente Hintergrund-Glow-Effekte (wie im Screenshot) */
+.kds-sh::before {
+  content: '';
+  position: absolute;
+  top: -6rem;
+  right: -6rem;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,232,172,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.kds-sh::after {
+  content: '';
+  position: absolute;
+  bottom: -4rem;
+  left: -4rem;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,232,172,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ---- Innerer Container ---- */
+.kds-sh-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Zweispaltiges Grid ---- */
+.kds-sh-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+@media (min-width: 860px) {
+  .kds-sh-layout {
+    grid-template-columns: 56fr 44fr;
+    gap: 3.5rem;
+  }
+}
+
+/* ---- Textspalte ---- */
+.kds-sh-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Eyebrow (BRANCHENKONZEPT · AMBULANTE SUCHTBERATUNG) */
+.kds-sh-eyebrow {
+  font-family: var(--kds-sh-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--kds-sh-muted);
+  margin: 0;
+}
+
+/* Hauptheadline */
+.kds-sh-headline {
+  font-family: var(--kds-sh-font-head);
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* Erste Zeile: weiß */
+.kds-sh-headline-line1 {
+  color: var(--kds-sh-white);
+  display: block;
+}
+
+/* Zweite Zeile: leuchtendes Teal */
+.kds-sh-headline-line2 {
+  color: var(--kds-sh-teal-bright);
+  display: block;
+}
+
+/* Subheadline */
+.kds-sh-sub {
+  font-family: var(--kds-sh-font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--kds-sh-subtitle);
+  margin: 0;
+}
+
+/* Modul-Pills-Grid */
+.kds-sh-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.kds-sh-pill {
+  display: inline-block;
+  padding: 0.35rem 0.875rem;
+  border-radius: 9999px;
+  border: 1px solid var(--kds-sh-pill-border);
+  background: var(--kds-sh-pill-bg);
+  font-family: var(--kds-sh-font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+/* CTA-Button-Gruppe */
+.kds-sh-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Primär-Button */
+.kds-sh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  background: var(--kds-sh-teal-bright);
+  color: var(--kds-sh-bg);
+  font-family: var(--kds-sh-font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.kds-sh-btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* Outline-Button (sekundär) */
+.kds-sh-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  background: transparent;
+  color: rgba(255,255,255,0.88);
+  font-family: var(--kds-sh-font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1.5px solid var(--kds-sh-pill-border);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+  white-space: nowrap;
+}
+
+.kds-sh-btn-outline:hover {
+  border-color: rgba(255,255,255,0.5);
+  color: var(--kds-sh-white);
+  background: rgba(255,255,255,0.06);
+}
+
+/* ---- Rechte Spalte: Mock-Browser ---- */
+.kds-sh-mock-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 859px) {
+  .kds-sh-mock-col {
+    display: none;
+  }
+}
+
+.kds-sh-mock {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 1rem;
+  background: var(--kds-sh-panel-bg);
+  border: 1px solid var(--kds-sh-panel-border);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.2);
+}
+
+/* Titelleiste mit Traffic-Light-Dots */
+.kds-sh-mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem 1rem;
+  background: rgba(0,0,0,0.18);
+  border-bottom: 1px solid var(--kds-sh-panel-border);
+}
+
+.kds-sh-mock-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+}
+
+.kds-sh-mock-dot--red    { background: #ff5f57; }
+.kds-sh-mock-dot--yellow { background: #febc2e; }
+.kds-sh-mock-dot--green  { background: #28c840; }
+
+.kds-sh-mock-title {
+  margin-left: 0.5rem;
+  font-family: var(--kds-sh-font-mono);
+  font-size: 0.6875rem;
+  color: var(--kds-sh-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Innenbereich des Mockups */
+.kds-sh-mock-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* 3×2-Modul-Button-Raster */
+.kds-sh-mock-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.kds-sh-mock-btn {
+  border-radius: 0.625rem;
+  padding: 0.625rem 0.5rem;
+  font-family: var(--kds-sh-font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.88);
+  text-align: center;
+  border: 1px solid var(--kds-sh-btn-border);
+  background: var(--kds-sh-btn-active);
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.kds-sh-mock-btn--dim {
+  background: var(--kds-sh-btn-dim);
+  color: rgba(255,255,255,0.55);
+}
+
+/* Badge-Zeile am unteren Rand des Mockups */
+.kds-sh-mock-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.kds-sh-mock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.325rem 0.75rem;
+  border-radius: 9999px;
+  font-family: var(--kds-sh-font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kds-sh-mock-badge--green {
+  background: var(--kds-sh-green);
+  color: #fff;
+}
+
+.kds-sh-mock-badge--blue {
+  background: var(--kds-sh-blue);
+  color: #fff;
+}
+
+/* ---- Responsive Anpassungen ---- */
+@media (max-width: 600px) {
+  .kds-sh {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+  .kds-sh-pills {
+    gap: 0.375rem;
+  }
+  .kds-sh-pill {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+  }
+  .kds-sh-cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .kds-sh-btn-primary,
+  .kds-sh-btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
+
+<!-- ================================================================
+     Markup
+     ================================================================ -->
+<div class="kds-sh-container">
+  <div class="kds-sh-layout">
+
+    <!-- ---- Textspalte ---- -->
+    <div class="kds-sh-text">
+
+      <!-- Eyebrow -->
+      <p class="kds-sh-eyebrow" aria-label="Kategorie: Branchenkonzept Ambulante Suchtberatung">
+        Branchenkonzept &middot; Ambulante Suchtberatung
+      </p>
+
+      <!-- Headline -->
+      <h2 class="kds-sh-headline">
+        <span class="kds-sh-headline-line1">Ambulante</span>
+        <span class="kds-sh-headline-line2">Suchtberatung&thinsp;2.0</span>
+      </h2>
+
+      <!-- Subheadline -->
+      <p class="kds-sh-sub">
+        Digital dokumentieren. KDS&thinsp;4.0 erfüllen.<br>
+        ARS vorbereiten. KI sicher nutzen.
+      </p>
+
+      <!-- Modul-Pills -->
+      <div class="kds-sh-pills" role="list" aria-label="Enthaltene Module">
+        <span class="kds-sh-pill" role="listitem">assisto Care Sucht</span>
+        <span class="kds-sh-pill" role="listitem">assisto KDS Sucht</span>
+        <span class="kds-sh-pill" role="listitem">assisto 301&thinsp;/&thinsp;ARS</span>
+        <span class="kds-sh-pill" role="listitem">assisto Connect</span>
+        <span class="kds-sh-pill" role="listitem">assisto Intelligence</span>
+      </div>
+
+      <!-- CTAs -->
+      <div class="kds-sh-cta-row">
+        <!-- Primärer CTA: Link zu sucht.assisto.online -->
+        <a href="https://sucht.assisto.online"
+           class="kds-sh-btn-primary"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Jetzt informieren – assisto für die Suchthilfe (öffnet neue Seite)">
+          Jetzt informieren
+          <!-- Pfeil-Icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- Sekundärer CTA: Demo anfragen -->
+        <a href="mailto:sales@assisto.online?subject=Demo%20anfragen%20%E2%80%93%20ambulante%20Suchtberatung"
+           class="kds-sh-btn-outline"
+           aria-label="Demo anfragen per E-Mail">
+          Demo anfragen
+        </a>
+      </div>
+
+    </div><!-- /.kds-sh-text -->
+
+    <!-- ---- Rechte Spalte: Mock-Browser ---- -->
+    <div class="kds-sh-mock-col" aria-hidden="true">
+      <div class="kds-sh-mock">
+
+        <!-- Fenster-Titelleiste -->
+        <div class="kds-sh-mock-bar">
+          <span class="kds-sh-mock-dot kds-sh-mock-dot--red"></span>
+          <span class="kds-sh-mock-dot kds-sh-mock-dot--yellow"></span>
+          <span class="kds-sh-mock-dot kds-sh-mock-dot--green"></span>
+          <span class="kds-sh-mock-title">assisto &middot; Modulübersicht</span>
+        </div>
+
+        <!-- Inhalt des Fensters -->
+        <div class="kds-sh-mock-body">
+
+          <!-- 3×2 Modul-Buttons -->
+          <div class="kds-sh-mock-grid">
+            <div class="kds-sh-mock-btn">Care Sucht</div>
+            <div class="kds-sh-mock-btn">KDS Sucht</div>
+            <div class="kds-sh-mock-btn kds-sh-mock-btn--dim">301&thinsp;/&thinsp;ARS</div>
+            <div class="kds-sh-mock-btn">Connect</div>
+            <div class="kds-sh-mock-btn">Frontdoor</div>
+            <div class="kds-sh-mock-btn kds-sh-mock-btn--dim">Intelligence</div>
+          </div>
+
+          <!-- Status-Badges -->
+          <div class="kds-sh-mock-badges">
+            <span class="kds-sh-mock-badge kds-sh-mock-badge--green">
+              <!-- Checkmark -->
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              KDS&thinsp;4.0
+            </span>
+            <span class="kds-sh-mock-badge kds-sh-mock-badge--blue">
+              <!-- Schild-Icon -->
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              DSGVO-konform
+            </span>
+          </div>
+
+        </div><!-- /.kds-sh-mock-body -->
+      </div><!-- /.kds-sh-mock -->
+    </div><!-- /.kds-sh-mock-col -->
+
+  </div><!-- /.kds-sh-layout -->
+</div><!-- /.kds-sh-container -->
+</div><!-- /.kds-sh -->
