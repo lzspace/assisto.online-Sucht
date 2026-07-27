@@ -5,9 +5,9 @@
    Eigenständiges TYPO3-HTML-Content-Element (kein ext. CSS/JS)
    Scoped unter .kds-sh – alle Selektoren darunter verschachtelt
 
-   Farbwerte aus Screenshot + React-Quellcode (SuchtberatungPage.tsx) abgeleitet:
-   Banner-BG:           #0c3c33  – sehr dunkles Wald-Teal (hsl≈166°,66%,14%)
-   Headline-Teal:       #2ee8ac  – leuchtend helles Teal für "Suchtberatung 2.0"
+   Farbwerte aus Theme (SuchtberatungPage.tsx / theme.css) – Slide 2 (Blau):
+   Banner-BG:           #1b3a5c  – dunkles Navy-Blau (--primary aus Theme)
+   Headline-Akzent:     #60a5fa  – helles Sky-Blau für "Suchtberatung 2.0"
    Eyebrow/muted:       rgba(255,255,255,0.50)
    Subtitle:            rgba(255,255,255,0.82)
    Panel-BG:            rgba(255,255,255,0.07)
@@ -27,8 +27,8 @@
 
 .kds-sh {
   /* Design Tokens */
-  --kds-sh-bg:            #0c3c33;
-  --kds-sh-teal-bright:   #2ee8ac;
+  --kds-sh-bg:            #1b3a5c;
+  --kds-sh-teal-bright:   #60a5fa;
   --kds-sh-white:         #ffffff;
   --kds-sh-muted:         rgba(255,255,255,0.50);
   --kds-sh-subtitle:      rgba(255,255,255,0.82);
@@ -53,7 +53,7 @@
   position: relative;
 }
 
-/* Dezente Hintergrund-Glow-Effekte (wie im Screenshot) */
+/* Dezente Hintergrund-Glow-Effekte */
 .kds-sh::before {
   content: '';
   position: absolute;
@@ -62,7 +62,7 @@
   width: 28rem;
   height: 28rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(46,232,172,0.12) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(96,165,250,0.14) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -74,7 +74,7 @@
   width: 20rem;
   height: 20rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(46,232,172,0.07) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(37,99,235,0.10) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -135,7 +135,7 @@
   display: block;
 }
 
-/* Zweite Zeile: leuchtendes Teal */
+/* Zweite Zeile: helles Sky-Blau */
 .kds-sh-headline-line2 {
   color: var(--kds-sh-teal-bright);
   display: block;
@@ -188,18 +188,21 @@
   padding: 0.75rem 1.75rem;
   border-radius: 9999px;
   background: var(--kds-sh-teal-bright);
-  color: var(--kds-sh-bg);
+  color: #fff;
   font-family: var(--kds-sh-font-body);
   font-size: 0.9375rem;
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: none !important;
   border: none;
   cursor: pointer;
   transition: opacity 0.18s ease, transform 0.12s ease;
   white-space: nowrap;
 }
 
-.kds-sh-btn-primary:hover {
+.kds-sh-btn-primary:hover,
+.kds-sh-btn-primary:visited,
+.kds-sh-btn-primary:focus {
+  text-decoration: none !important;
   opacity: 0.88;
   transform: translateY(-1px);
 }
@@ -216,14 +219,17 @@
   font-family: var(--kds-sh-font-body);
   font-size: 0.9375rem;
   font-weight: 500;
-  text-decoration: none;
+  text-decoration: none !important;
   border: 1.5px solid var(--kds-sh-pill-border);
   cursor: pointer;
   transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
   white-space: nowrap;
 }
 
-.kds-sh-btn-outline:hover {
+.kds-sh-btn-outline:hover,
+.kds-sh-btn-outline:visited,
+.kds-sh-btn-outline:focus {
+  text-decoration: none !important;
   border-color: rgba(255,255,255,0.5);
   color: var(--kds-sh-white);
   background: rgba(255,255,255,0.06);
@@ -420,11 +426,12 @@
           </svg>
         </a>
 
-        <!-- Sekundärer CTA: Demo anfragen -->
-        <a href="mailto:sales@assisto.online?subject=Demo%20anfragen%20%E2%80%93%20ambulante%20Suchtberatung"
+        <!-- Sekundärer CTA: Angebote anfragen -->
+        <a href="https://05131c0e.sibforms.com/v2/serve/MUIFAH25M_gjfV73T_eXdxyCypN-B54sRR_QRTkBfrCUeCAGkjK9TC-ymmUX4sJgzYlHdPcWnoEqzlKQx_SkWB6FpDS01Rcchz7E3CDHy6p9CXeLvySog_ljY8Jy4gXgnu8RD7n6XbWOb8Cx-4dAqPewIEmQWQxkYQWCRbO4dyZU_G1dOYXqcBnAk6W3RR2TJsG66FuDD7jgkb9g"
            class="kds-sh-btn-outline"
-           aria-label="Demo anfragen per E-Mail">
-          Demo anfragen
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Angebote anfragen – zum Angebotsformular">
+          Angebote anfragen
         </a>
       </div>
 
